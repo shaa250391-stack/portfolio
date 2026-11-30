@@ -446,8 +446,12 @@ function start(){
   gsap.registerPlugin(ScrollTrigger, SplitText);
   history.scrollRestoration = 'manual'; scrollTo(0, 0);   /* демо всегда начинается с открытия, а не с места, где остановились */
 
+  /* режим съёмки для карусели (?cap): страница стартует по команде window.__capGo() (скрипт съёмки включает виртуальное время Chrome
+     и шагает по 1/30 с), без Lenis и без задержек scrub; window.__cap.scroll(y) – прокрутка. Обычный сайт не затрагивает. */
+  const CAP = params.has('cap');
+  if (CAP) window.__cap = { scroll: y => { scrollTo(0, y); ScrollTrigger.update(); } };   /* время ведёт сам Chrome (виртуальное время), прокрутку – скрипт съёмки */
   /* плавный скролл: Lenis на тикере GSAP */
-  const lenis = new Lenis({ lerp: .085 });
+  const lenis = CAP ? { on() {}, raf() {}, scrollTo() {} } : new Lenis({ lerp: .085 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -516,7 +520,7 @@ function start(){
 
   /* ---------- 5. сборка коллажа: светлое пространство раскрывается от центра страницы в стороны (как раздвигающиеся створки, сразу на всю высоту),
      надписи появляются, когда пространство под ними раскрыто и они в кадре. Всё привязано к прокрутке и при прокрутке вверх сходится обратно. ---------- */
-  const SCRUB = .9, SCRUB_T = 1;   /* текст догоняет прокрутку медленнее плашек – при резкой прокрутке не обгоняет свою плашку */
+  const SCRUB = CAP ? true : .9, SCRUB_T = CAP ? true : 1;   /* текст догоняет прокрутку медленнее плашек – при резкой прокрутке не обгоняет свою плашку */
   const textFrom = { opacity: 0, y: 26, filter: 'blur(6px)' };
   const words = el => {   /* цитата Eno проявляется словами по ходу чтения */
     show(el);
@@ -646,7 +650,7 @@ function start(){
         const STEP = 1.9, FIRST = .55, showAt = [];   /* FIRST – сколько длится обложка Legends (было 1.1 – экран казался затянутым) */
         const all = [leg, ...pages];
         /* карточки запускаются по времени самой сцены (onUpdate таймлайна – он догоняет прокрутку с задержкой scrub, а не по событию прокрутки) */
-        const tl = gsap.timeline({ scrollTrigger: { trigger: '#artists', start: 'top top', end: () => '+=' + innerHeight * 6.8, pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true },
+        const tl = gsap.timeline({ scrollTrigger: { trigger: '#artists', start: 'top top', end: () => '+=' + innerHeight * 6.8, pin: true, scrub: CAP ? true : 1, anticipatePin: 1, invalidateOnRefresh: true },
           onUpdate: () => {
             /* страница, полностью закрытая следующей, скрывается – в стопке не остаётся лишних полупрозрачных слоёв (из-за них браузер «моргал») */
             all.forEach((pg, i) => { const nx = all[i + 1]; const hide = nx && gsap.getProperty(nx, 'xPercent') <= .5; if (pg.style.visibility !== (hide ? 'hidden' : '')) pg.style.visibility = hide ? 'hidden' : ''; });
@@ -816,7 +820,7 @@ function lens(box, opt = {}){
 }
 
 /* старт: ждём шрифт, но не дольше 2.5 с */
-Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]).then(start);
+Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]).then(() => new URLSearchParams(location.search).has('cap') ? (window.__capGo = start) : start());
 </script>
 </body>
 </html>

@@ -727,6 +727,7 @@ const WORKS = [
   /* порядок (12.11): сильные клиентские работы первыми, похожие темы разведены (два киртана, два японских эмбиента), светлые и тёмные превью чередуются */
   { title: ['Kosmosky', 'titanium', 'drum'], type: ['Product landing', 'Titanium tongue drum'], year: '2026', note: ['Scroll story, Sound, Shop'], img: 'ti', case: 'ti' },
   { title: ['Japanese', 'Ambient'], type: ['Landing page', 'Music history, 1980s'], year: '2024', note: ['Longread, Artists, Albums'], img: 'ja', case: 'ja' },
+  { title: ['The Code', 'Hotel & Spa'], type: ['Website concept', 'Boutique hotel, Da Nang'], year: '2026', note: ['Facade grid, Motion, Booking'], img: 'tc', case: 'tc' },
   { title: ['PDA', 'Architecture', 'redesign'], type: ['Studio website', 'Redesign concept'], year: '2026', note: ['Architecture, Paris, Motion'], img: 'pda', case: 'pda' },
   { title: ['Kristina', 'Kavalevich'], type: ['Developer portfolio'], year: '2024', note: ['Personal site, Dark UI, Frontend'], img: 'kristina', case: 'kristina' },
   { title: ['Morimoto', 'Naoki, sui'], type: ['Album page', 'Ambient, music release'], year: '2024', note: ['Ambient-style landing page'], img: 'sui', case: 'sui' },
@@ -988,6 +989,20 @@ const CASES = {
         ${shot(4, 'Build where the city is already built', { src: 'case-pda-2.webp', w: 1440, h: 762, alt: 'A rooftop terrace in a window on a dark grid, with big serif type' })}
         ${shot(5, 'Voices and contact, recording', { v: 'case-pda-v3', w: 1440, h: 820, alt: 'Screen recording: client quotes, contact block and the large PDA letters in the footer' })}
       </div>${note('Unsolicited, non-commercial redesign made for practice. Not commissioned by or affiliated with PDA. Photos and project data belong to the studio.')}</div>
+      ${END}`
+  },
+  tc: {
+    facts: [['Project', 'Hotel website concept'], ['Year', '2026'], ['Role', 'Concept, design, front-end'], ['Status', 'Unsolicited concept, non-commercial']],
+    text: ['The facade of The Code Hotel in Da Nang stopped me on the street: terracotta blocks with cut-out windows, standing right across from the sea. The building tells you more about the hotel than its website does, so I designed an alternative homepage and offered it to the team.',
+      'The idea was to carry the facade onto the screen. The logo is rebuilt from the same geometry, the layout is made of blocks like the panels on the wall, and the colours come straight from the building: terracotta, the shade inside the niches, concrete. Three short screens with booking always in reach, and a final screen where the sign breaks into squares under the cursor.'],
+    link: 'https://the-code-hotel-concept.netlify.app',
+    body: c => `<div class="case__top">${info(c)}<div class="case__shots">
+        ${shot(1, 'First screen', { src: 'case-tc-1.webp', w: 1512, h: 948, alt: 'First screen: the hotel tower, A seaside hotel behind a facade that reads like code, and the sign built from blocks' })}
+        ${shot(2, 'Behind the panels', { src: 'case-tc-2.webp', w: 1512, h: 947, alt: 'Second screen: Behind the panels, rooftop, Cham art hall, rooms and the sign in a block grid' })}
+      </div></div>
+      ${shot(3, 'The sign and the gallery', { src: 'case-tc-3.webp', w: 1512, h: 948, alt: 'Third screen: the sign across the whole screen and a running strip of hotel photos above it' }, 'case__wide')}
+      <div class="case__pair">${shot(4, 'The whole site, recording', { v: 'case-tc-v', w: 1440, h: 906, alt: 'Screen recording of the whole concept: the headline assembles, the screens slide over each other, the gallery strip runs and the sign breaks into squares under the cursor' })}
+        ${note('Unsolicited, non-commercial concept made on my own initiative and offered to the hotel. Not affiliated with The Code Hotel & Spa. Hotel photos belong to the hotel.')}</div>
       ${END}`
   },
   ja: {
@@ -1490,7 +1505,7 @@ tickClock(); setInterval(tickClock, 20000);
 function loader(done){
   const ld = document.getElementById('loader'), logo = document.getElementById('ldLogo'), realLogo = document.querySelector('.logo');
   const u = U(), vw = innerWidth, vh = innerHeight;
-  const pics = ['ti', 'vk', 'pda', 'kristina', 'sui', 'pu', 'wimhof', 'sup', 'ja', 'pb'];
+  const pics = ['ti', 'vk', 'tc', 'pda', 'kristina', 'sui', 'pu', 'wimhof', 'sup', 'ja', 'pb'];
   let seen = false; try { seen = sessionStorage.getItem('ld') === '1'; sessionStorage.setItem('ld', '1'); } catch (e) {}
   const N = isMobile() ? 5 : 12, D = isMobile() ? 1.9 : 1.6, GAP = isMobile() ? .2 : .09; /* на телефоне заставка ~4.3 с, пролёты мягче и длиннее (раньше ~2.5 с мелькали) */
   ld.insertAdjacentHTML('afterbegin', Array.from({ length: N }, (_, i) => `<span class="ld-card"><img src="assets/d/prev-${pics[i % pics.length]}.webp" alt=""></span>`).join('')
