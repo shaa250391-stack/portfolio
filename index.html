@@ -728,6 +728,7 @@ const WORKS = [
   { title: ['Kosmosky', 'titanium', 'drum'], type: ['Product landing', 'Titanium tongue drum'], year: '2026', note: ['Scroll story, Sound, Shop'], img: 'ti', case: 'ti' },
   { title: ['Japanese', 'Ambient'], type: ['Landing page', 'Music history, 1980s'], year: '2024', note: ['Longread, Artists, Albums'], img: 'ja', case: 'ja' },
   { title: ['The Code', 'Hotel & Spa'], type: ['Website concept', 'Boutique hotel, Da Nang'], year: '2026', note: ['Facade grid, Motion, Booking'], img: 'tc', case: 'tc' },
+  { title: ['Sona', 'sound bath'], type: ['Landing page concept', 'Sound bath, Da Nang'], year: '2026', note: ['3D in code, Sound, Motion'], img: 'so', case: 'so' },
   { title: ['PDA', 'Architecture', 'redesign'], type: ['Studio website', 'Redesign concept'], year: '2026', note: ['Architecture, Paris, Motion'], img: 'pda', case: 'pda' },
   { title: ['Kristina', 'Kavalevich'], type: ['Developer portfolio'], year: '2024', note: ['Personal site, Dark UI, Frontend'], img: 'kristina', case: 'kristina' },
   { title: ['Morimoto', 'Naoki, sui'], type: ['Album page', 'Ambient, music release'], year: '2024', note: ['Ambient-style landing page'], img: 'sui', case: 'sui' },
@@ -1003,6 +1004,20 @@ const CASES = {
       ${shot(3, 'The sign and the gallery', { src: 'case-tc-3.webp', w: 1512, h: 948, alt: 'Third screen: the sign across the whole screen and a running strip of hotel photos above it' }, 'case__wide')}
       <div class="case__pair">${shot(4, 'The whole site, recording', { v: 'case-tc-v', w: 1440, h: 906, alt: 'Screen recording of the whole concept: the headline assembles, the screens slide over each other, the gallery strip runs and the sign breaks into squares under the cursor' })}
         ${note('Unsolicited, non-commercial concept made on my own initiative and offered to the hotel. Not affiliated with The Code Hotel & Spa. Hotel photos belong to the hotel.')}</div>
+      ${END}`
+  },
+  so: {
+    facts: [['Project', 'Sound bath landing page'], ['Year', '2026'], ['Role', 'Concept, design, front-end'], ['Status', 'Personal concept, non-commercial']],
+    text: ['A site for one evening of singing bowls in Da Nang, and the whole page behaves like a single sound. A strike sends out a wave, the wave reaches the letters, they swell and slowly grow thin again. The louder the moment, the heavier the type.',
+      'The bowl is real-time 3D, built entirely in code. It lands on water as you scroll, turns under the mouse and rings when you click it. The sound is made in the browser too: the strike, the hum of the mallet on the rim, a chord of five bowls. The recordings here are silent, so the letters do the ringing.'],
+    body: c => `<div class="case__top">${info(c)}<div class="case__shots">
+        ${shot(1, 'The bowl lands and rings', { v: 'case-so-v1', w: 1440, h: 900, alt: 'Screen recording: a golden singing bowl turns in the air, lands on water, and the thin word sona swells from the first strike' })}
+        ${shot(2, 'See the sound', { src: 'case-so-see.webp', w: 1600, h: 1000, alt: 'The bowl from above, filled with water: the sound draws a pattern on the surface' })}
+      </div></div>
+      ${shot(3, 'Loud', { src: 'case-so-loud.webp', w: 2400, h: 1500, alt: 'The mallet runs along the rim, drops jump out of the water, the word loud fills the screen' }, 'case__wide')}
+      <div class="case__pair">${shot(4, 'The evening, minute by minute', { v: 'case-so-v2', w: 1440, h: 900, alt: 'Screen recording: 34,000 particles gather into a handpan, a bowl pattern, a gong and a line of silence' })}
+        ${note('The programme is told by 34,000 particles: they gather into a handpan, a gong, then one straight line for silence. The event, the host and the prices are fictional. Photos: Unsplash.')}</div>
+      <div class="case__right"><div class="case__shots">${shot(5, 'Through the words to the questions', { v: 'case-so-v3', w: 1440, h: 900, alt: 'Screen recording: a flight through rings of words into the questions people ask before a sound bath' })}</div></div>
       ${END}`
   },
   ja: {
@@ -1505,7 +1520,7 @@ tickClock(); setInterval(tickClock, 20000);
 function loader(done){
   const ld = document.getElementById('loader'), logo = document.getElementById('ldLogo'), realLogo = document.querySelector('.logo');
   const u = U(), vw = innerWidth, vh = innerHeight;
-  const pics = ['ti', 'vk', 'tc', 'pda', 'kristina', 'sui', 'pu', 'wimhof', 'sup', 'ja', 'pb'];
+  const pics = ['ti', 'vk', 'tc', 'so', 'pda', 'kristina', 'sui', 'pu', 'wimhof', 'sup', 'ja', 'pb'];
   let seen = false; try { seen = sessionStorage.getItem('ld') === '1'; sessionStorage.setItem('ld', '1'); } catch (e) {}
   const N = isMobile() ? 5 : 12, D = isMobile() ? 1.9 : 1.6, GAP = isMobile() ? .2 : .09; /* на телефоне заставка ~4.3 с, пролёты мягче и длиннее (раньше ~2.5 с мелькали) */
   ld.insertAdjacentHTML('afterbegin', Array.from({ length: N }, (_, i) => `<span class="ld-card"><img src="assets/d/prev-${pics[i % pics.length]}.webp" alt=""></span>`).join('')
