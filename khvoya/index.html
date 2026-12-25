@@ -929,7 +929,9 @@ function frame(t){const fin=box0.id==='finaleIn';const D=fin?finState():(window.
 const HOSTS=[{box:inn,anc:anchor,sec:day,draw:frame},{box:document.getElementById('villaStage'),anc:null,sec:document.getElementById('villa'),draw:t=>hills.draw(t)},{box:document.getElementById('finaleIn'),anc:document.getElementById('finWindow'),sec:document.getElementById('finale'),draw:frame}];
 let H1=null;function go(h){H1=h;box0=h.box;anc=h.anc;h.box.prepend(cv);layout();}
 const seen=e=>{const q=e.getBoundingClientRect();return q.top<innerHeight+8&&q.bottom>-8;};
-const on=h=>document.documentElement.classList.contains('ph')?SCENE(h.box.id==='villaStage'?'villaStage':h.sec.id):seen(h.box);
+// холст один на три сцены: как только следующий экран полностью накрыл сцену, она свободна, иначе новая появляется с опозданием, скачком
+const NEXT={day:'host',villa:'dates'},under=h=>{const n=NEXT[h.sec.id];return !!n&&document.getElementById(n).getBoundingClientRect().top<=0;};
+const on=h=>document.documentElement.classList.contains('ph')?SCENE(h.box.id==='villaStage'?'villaStage':h.sec.id):seen(h.box)&&!under(h);
 let last=0,slow=0,warm=0,still=0,ly=-1,odd=0;
 function loop(t){requestAnimationFrame(loop);if(!ready)return;const h=HOSTS.find(h=>on(h));if(scrollY!==ly){ly=scrollY;still=t;}const rest=!warm&&t-still>1500;if(rest&&(odd^=1))return;if(warm>0){warm--;const w=HOSTS[warm%3];if(!h){go(w);w.draw(t);}SW.warm(t);return;}
  SW.draw(t);if(!h){last=t;return;}if(h!==H1)go(h);
