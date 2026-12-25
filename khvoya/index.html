@@ -7,8 +7,10 @@
 <meta name="description" content="Website concept by Anton Shatkovski"><meta name="robots" content="noindex">
 <meta property="og:type" content="website"><meta property="og:title" content="Khvoya – a silent-morning retreat above Dalat"><meta property="og:description" content="Website concept by Anton Shatkovski"><meta property="og:url" content="https://antonshatkovski.com/khvoya/"><meta property="og:image" content="https://antonshatkovski.com/khvoya/img/preview.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="img/photo-1.webp" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/photo-1-m.webp" media="(max-width:760px)" fetchpriority="high">
 <link href="fonts.css" rel="stylesheet">
-<script>(function(){var q=new URLSearchParams(location.search);if(!q.has('static')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('has-motion');})();</script>
+<script>(function(){var q=new URLSearchParams(location.search);if(!q.has('static')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('has-motion');if(innerWidth<=760)document.documentElement.classList.add('ph');})();</script>
 <style>
 /* ПАРАМЕТРЫ
    Концепт E «Записки». До полудня все молчат и общаются записками.
@@ -308,6 +310,21 @@ br.mb{display:none}
   .foot{grid-column:1;flex-wrap:wrap;gap:2px 16px;font-size:13px;padding-top:12px}
   .foot span:nth-child(2){order:3;width:100%}
 }
+/* ТЕЛЕФОН, прокрутка: сцены (главный экран, день, дорога, финал) неподвижно лежат под страницей,
+   остальные блоки проезжают поверх. Код ничего не двигает вслед за пальцем, поэтому на iPhone не дёргается. */
+.ph .hero,.ph .day,.ph .finale{z-index:0;background:none!important;box-shadow:none}
+.ph .rule,.ph .host,.ph .dates,.ph .villa-photo{position:relative;z-index:2;box-shadow:0 -40px 80px -30px rgba(0,0,0,.45)}
+.ph .hero{overflow:visible}
+.ph .hero-img,.ph .hero-in,.ph .day-in,.ph .villa-stage,.ph .finale-in{position:fixed;left:0;right:0;top:0;bottom:auto}
+.ph .hero-img{height:100lvh;overflow:hidden}
+.ph .hero-in{height:100svh;min-height:540px}
+.ph .day-in{background:var(--fog)}
+.ph .finale-in{background:var(--persimmon)}
+.ph .villa{position:static;background:none;padding:calc(100lvh + 130svh) 0 0}
+.ph .villa-stage{z-index:0;padding-left:var(--pad);padding-right:var(--pad);background:var(--pine)}
+.ph .villa-stage .wall-gl{left:0}
+.ph .villa-photo{margin:0}
+.ph .veil{top:0;height:auto}
 main{overflow-x:clip}
 .n-orange small{color:var(--ink);opacity:.75}
 /* совсем невысокий телефон */
@@ -361,7 +378,7 @@ main{overflow-x:clip}
 
 <main>
 <section class="hero" id="hero">
-  <div class="hero-img"><img id="heroImg" src="img/photo-1.jpg" alt="Pine forest above Dalat in the evening sun" fetchpriority="high"></div>
+  <div class="hero-img"><picture style="display:contents"><source media="(max-width:760px)" srcset="img/photo-1-m.webp"><img id="heroImg" src="img/photo-1.webp" alt="Pine forest above Dalat in the evening sun" fetchpriority="high"></picture></div>
   <div class="hero-in">
     <div class="title-row"><h1 class="title" id="title">khvoya<span class="star">*</span></h1><p class="gloss" id="gloss">*pine needles</p></div>
     <div class="hero-sub">
@@ -408,7 +425,7 @@ main{overflow-x:clip}
     </div>
       <div class="window" id="window">
       <div class="frame">
-        <div class="view" id="view"><img src="img/photo-2.jpg" alt="View from the villa window: pines and the valley"></div>
+        <div class="view" id="view"><img src="img/photo-2.webp" alt="View from the villa window: pines and the valley"></div>
         <div class="tint" id="tint"></div>
         <div class="haze" id="haze"></div>
         <div class="rain" id="rain"></div>
@@ -421,7 +438,7 @@ main{overflow-x:clip}
 </section>
 
 <section class="host" id="host">
-  <div class="host-photo"><img src="img/photo-3.jpg" alt="Liza laughing" loading="lazy" decoding="async"></div>
+  <div class="host-photo"><img src="img/photo-3.webp" alt="Liza laughing" loading="lazy" decoding="async"></div>
   <div class="host-text">
     <p class="strips">
       <span class="strip">“I won’t talk to you</span>
@@ -459,7 +476,7 @@ main{overflow-x:clip}
     </div>
   </div>
   </div>
-  <div class="villa-photo"><img id="villaImg" src="img/photo-4.jpg" alt="The 1930s French villa with green shutters among the pines" loading="lazy" decoding="async"></div>
+  <div class="villa-photo"><img id="villaImg" src="img/photo-4.webp" alt="The 1930s French villa with green shutters among the pines" loading="lazy" decoding="async"></div>
 </section>
 
 <section class="dates" id="dates">
@@ -484,7 +501,7 @@ main{overflow-x:clip}
     </div>
     <div class="window" id="finWindow">
       <div class="frame">
-        <div class="view"><img src="img/photo-2.jpg" alt=""></div>
+        <div class="view"><img src="img/photo-2.webp" alt=""></div>
         <div class="lights" style="opacity:1"><i style="left:22%;top:72%"></i><i style="left:41%;top:66%"></i><i style="left:63%;top:78%"></i><i style="left:71%;top:61%"></i><i style="left:34%;top:84%"></i></div>
       </div>
       <div class="shutter sh-l" id="finL"></div>
@@ -497,7 +514,7 @@ main{overflow-x:clip}
 </section>
 </main>
 
-<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <script src="./lib/gsap.min.js"></script>
 <script src="./lib/ScrollTrigger.min.js"></script>
 <script src="./lib/SplitText.min.js"></script>
@@ -546,7 +563,7 @@ function paint(i, instant){
   $('#clock').textContent=s.t; $('#stepH').textContent=s.h; $('#stepP').textContent=s.p;
   [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
   document.body.classList.toggle('noon',s.bg==='#E2703A');
-  const day=$('#day'); day.style.background=s.bg; day.style.color=s.light?'#F4F1EA':'#1B1D1A';
+  const day=$('#day'); (MOB()?day.firstElementChild:day).style.background=s.bg; day.style.color=s.light?'#F4F1EA':'#1B1D1A';
   $('#view').style.filter=s.f; $('#haze').style.opacity=s.haze; const t=$('#tint'); t.style.background=s.tint; t.style.opacity=s.tintO;
   $('#rain').style.opacity=s.rain*.8; $('#lights').style.opacity=s.lights;
 }
@@ -579,7 +596,7 @@ function scrub(progress){
 if(typeof gsap!=='undefined'){
   gsap.registerPlugin(ScrollTrigger); if(typeof SplitText!=="undefined") gsap.registerPlugin(SplitText);
   gsap.set('#shL',{rotateY:-180}); gsap.set('#shR',{rotateY:180});
-  if(motion && typeof Lenis!=='undefined'){
+  if(motion && !MOB() && typeof Lenis!=='undefined'){
     const lenis=new Lenis({lerp:SCROLL_LERP,smoothWheel:true});
     lenis.on('scroll',ScrollTrigger.update); gsap.ticker.add(t=>lenis.raf(t*1000)); gsap.ticker.lagSmoothing(0);
   }
@@ -587,12 +604,18 @@ if(typeof gsap!=='undefined'){
   ScrollTrigger.create({trigger:'#finale',start:'top 40%',toggleClass:{targets:document.body,className:'at-end'}});
   /* логотип виден только там, где под ним ничего не проезжает */
   const topEl=$('#top'),secAt=()=>['rule','day','host','villa','dates'].map(i=>document.getElementById(i)).filter(e=>e.getBoundingClientRect().top<=(MOB()?4:40)).pop();
-  window.syncTop=dir=>{const e=secAt(),id=e&&e.id,q=e&&e.getBoundingClientRect(),free=!!e&&!(MOB()&&(id==='rule'||id==='host'||id==='dates'))&&(id==='day'||id==='rule'?q.bottom>=innerHeight-10:id==='villa'?$('#villaStage').getBoundingClientRect().top>(MOB()?-6:-50):q.top>-50);
+  window.syncTop=dir=>{const e=secAt(),id=e&&e.id,q=e&&e.getBoundingClientRect(),free=!!e&&!(MOB()&&(id==='rule'||id==='host'||id==='dates'))&&(id==='day'||id==='rule'?q.bottom>=innerHeight-10:id==='villa'?(MOB()?$('.villa-photo').getBoundingClientRect().top>60:$('#villaStage').getBoundingClientRect().top>-50):q.top>-50);
     topEl.classList.toggle('light',id==='villa'||(id==='day'&&STEPS[cur].light)); topEl.classList.toggle('down',!free);document.body.classList.toggle('cta-off',MOB()&&!!e&&!free);};
   ScrollTrigger.create({start:0,end:'max',onUpdate:self=>syncTop(self.direction)});
   ScrollTrigger.create({trigger:'#hero',start:'bottom 80px',onEnter:()=>$('#top').classList.add('on'),onLeaveBack:()=>$('#top').classList.remove('on')});
 }
 
+/* телефон: видна и рисуется только та сцена, над которой сейчас страница */
+const phOn=id=>{const q=document.getElementById(id==='villaStage'?'villa':id).getBoundingClientRect(),b=id==='villaStage'?$('.villa-photo').getBoundingClientRect().top:q.bottom;return q.top<innerHeight+8&&b>-8;};
+window.SCENE=phOn;
+if(MOB()){const F={hero:['.hero-img','.hero-in'],day:['.day-in'],villaStage:['#villaStage'],finale:['#finaleIn']};
+  const show=()=>{for(const id in F){const v=phOn(id)?'':'hidden';F[id].forEach(q=>{const e=$(q);if(e.style.visibility!==v)e.style.visibility=v;});}};
+  show();addEventListener('scroll',show,{passive:true});addEventListener('resize',show);addEventListener('load',show);}
 if(motion){
   document.fonts.ready.then(()=>{
     const E='expo.out';
@@ -602,15 +625,16 @@ if(motion){
     gsap.from('#title span',{yPercent:100,opacity:0,duration:1.4,ease:E,stagger:.06,delay:.2});
     gsap.fromTo('.hero .strip',{opacity:0,y:-30,rotate:(k)=>[-6,5,-4][k%3]},{opacity:1,y:0,rotate:(k)=>[-.8,.5,-.3][k%3],duration:.9,ease:'back.out(1.6)',stagger:.14,delay:.9});
     gsap.from('.meta dl',{opacity:0,y:16,duration:.8,ease:E,stagger:.08,delay:1.3});
-    gsap.to('#heroImg',{yPercent:12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+    if(!MOB())gsap.to('#heroImg',{yPercent:12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 
     /* переходы между экранами */
     const secs=['#hero','#rule','#day','#host','#villa','#dates','#finale'].map(q=>$(q));
-    secs.forEach((el,i)=>{el.style.position='relative';el.style.zIndex=i+1;if(i)el.classList.add('layer');});
-    secs.slice(1).forEach((B,k)=>{const A=secs[k];const v=document.createElement('div');v.className='veil';A.appendChild(v);
+    if(!MOB())secs.forEach((el,i)=>{el.style.position='relative';el.style.zIndex=i+1;if(i)el.classList.add('layer');});
+    secs.slice(1).forEach((B,k)=>{const A=secs[k];const v=document.createElement('div');v.className='veil';
+      const fx=MOB()?{hero:'.hero-in',day:'.day-in'}[A.id]:0; if(!MOB())A.appendChild(v);else if(fx)$(fx).appendChild(v);
       const st={trigger:B,start:'top bottom',end:'top top',scrub:true};
-      gsap.fromTo(A,{top:0},{top:()=>innerHeight*.5,ease:'none',scrollTrigger:st});
-      gsap.fromTo(v,{opacity:0},{opacity:.6,ease:'none',scrollTrigger:{...st}});
+      if(!MOB())gsap.fromTo(A,{top:0},{top:()=>innerHeight*.5,ease:'none',scrollTrigger:st});
+      if(!MOB()||fx)gsap.fromTo(v,{opacity:0},{opacity:.6,ease:'none',scrollTrigger:{...st}});
       /* содержимое нового экрана проявляется, когда слой почти лёг */
       B.querySelectorAll('[data-reveal]').forEach(h=>{const sp=SplitText.create(h,{type:'lines',mask:'lines'});(sp.masks||[]).forEach(m=>{m.style.paddingBottom='.16em';m.style.marginBottom='-.16em';});gsap.from(sp.lines,{yPercent:122,duration:1.2,ease:E,stagger:.08,scrollTrigger:{trigger:B,start:MOB()?'top 60%':'top 20%'}});});
     });
@@ -630,8 +654,8 @@ if(motion){
     /* серпантин рисуется, текст едет вдоль дороги */
     /* серпантин: сцена закрепляется, линия рисуется, текст едет вдоль дороги, факты появляются по пути */
     buildRoad(); const p=$('#serp'); let L=p.getTotalLength(); gsap.set(p,{strokeDasharray:L,strokeDashoffset:L});
-    ScrollTrigger.create({trigger:'#villaStage',start:'top top',end:'+=130%',pin:true});
-    const rt=gsap.timeline({scrollTrigger:{trigger:'#villaStage',start:'top 45%',end:()=>'+='+(innerHeight*(0.45+1.3)),scrub:.8}});
+    if(!MOB())ScrollTrigger.create({trigger:'#villaStage',start:'top top',end:'+=130%',pin:true});
+    const rt=gsap.timeline({scrollTrigger:{trigger:MOB()?'#villa':'#villaStage',start:'top 45%',end:()=>'+='+(innerHeight*(0.45+1.3)),scrub:.8}});
     /* машина едет по дороге до крыльца виллы, и в доме загораются окна */
     const car=$('#car');let LH=L;
     const reach=()=>{L=p.getTotalLength();const o=HOUSE(),X=o.x-66*o.s-parseFloat(getComputedStyle($('.villa')).paddingLeft)+2;let a=0,b=L;for(let i=0;i<18;i++){const m=(a+b)/2;p.getPointAtLength(m).x<X?a=m:b=m;}LH=a;gsap.set(p,{strokeDasharray:L+' '+L});};
@@ -650,11 +674,11 @@ if(motion){
       gsap.to(o,{v:target,duration:1.6,ease:'power2.out',onUpdate:()=>el.textContent=fmt(o.v),scrollTrigger:{trigger:trigger||el,start:'top 85%',...opts}});}
     gsap.utils.toArray('.price .d72').forEach(el=>countUp(el));
     /* абзацы проявляются строками */
-    gsap.utils.toArray('.rule-text p, .host-bio p, .villa-head p, .price p').forEach(pp=>{const sp=SplitText.create(pp,{type:'lines',mask:'lines'});gsap.from(sp.lines,{yPercent:100,duration:1,ease:E,stagger:.06,scrollTrigger:{trigger:pp,start:'top 88%'}});});
+    gsap.utils.toArray('.rule-text p, .host-bio p, .villa-head p, .price p').forEach(pp=>{const sp=SplitText.create(pp,{type:'lines',mask:'lines'});gsap.from(sp.lines,{yPercent:100,duration:1,ease:E,stagger:.06,scrollTrigger:MOB()&&pp.closest('.villa-stage')?{trigger:'#villa',start:'top 50%'}:{trigger:pp,start:'top 88%'}});});
     /* фото Лизы и виллы открываются шторкой снизу вверх */
     [['.host-photo','top 75%'],['.villa-photo','top 85%']].forEach(([q,st])=>gsap.fromTo(q,{clipPath:'inset(18% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',ease:'none',scrollTrigger:{trigger:q,start:'top bottom',end:st.replace('top','top'),scrub:true}}));
     /* заголовок главного экрана уходит медленнее фона */
-    gsap.to('.title-row',{yPercent:-30,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+    if(!MOB())gsap.to('.title-row',{yPercent:-30,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 
     /* финал: ставни закрываются, на них ложится записка */
     gsap.set('#finL',{rotateY:-180}); gsap.set('#finR',{rotateY:180}); gsap.set('#finNote',{opacity:0,y:-60,rotate:-14});
@@ -717,7 +741,9 @@ plRT.texture.anisotropy=8;plRT.texture.wrapS=plRT.texture.wrapT=THREE.MirroredRe
  void main(){vec2 p=v*vec2(${PW}.,${PH});float e=.0105;float h=hgt(p);vec2 g=vec2(hgt(p+vec2(e,0))-h,hgt(p+vec2(0,e))-h)/e;
   float al=.5+(fb(p*.45+20.)-.5)*.55+(fb(vec2(p.x*2.6,p.y*.35)+31.)-.5)*.22+(ns(p*30.)-.5)*.05-crack(p)*.30;
   gl_FragColor=vec4(clamp(-g*.42+.5,0.,1.),clamp(al,0.,1.),1.);}`}));
- const s=new THREE.Scene();s.add(q);R.setRenderTarget(plRT);R.render(s,new THREE.Camera());R.setRenderTarget(null);}return plRT.texture;}
+ const s=new THREE.Scene();s.add(q);const go=()=>{R.setRenderTarget(plRT);R.render(s,new THREE.Camera());R.setRenderTarget(null);};go();
+ /* телефон выгрузил графику из памяти и вернул: штукатурка считается заново */
+ R.domElement.addEventListener('webglcontextrestored',()=>setTimeout(go,0));}return plRT.texture;}
 const PL=PHONE?bake(R,1632,1024):bake(R,3264,2048);
 
 /* --- тень сосновых веток: рисуется кодом --- */
@@ -903,10 +929,11 @@ function frame(t){const fin=box0.id==='finaleIn';const D=fin?finState():(window.
 const HOSTS=[{box:inn,anc:anchor,sec:day,draw:frame},{box:document.getElementById('villaStage'),anc:null,sec:document.getElementById('villa'),draw:t=>hills.draw(t)},{box:document.getElementById('finaleIn'),anc:document.getElementById('finWindow'),sec:document.getElementById('finale'),draw:frame}];
 let H1=null;function go(h){H1=h;box0=h.box;anc=h.anc;h.box.prepend(cv);layout();}
 const seen=e=>{const q=e.getBoundingClientRect();return q.top<innerHeight+8&&q.bottom>-8;};
-let last=0,slow=0,warm=0;
-function loop(t){requestAnimationFrame(loop);if(!ready)return;const h=HOSTS.find(h=>seen(h.box));if(warm>0){warm--;const w=HOSTS[warm%3];if(!h){go(w);w.draw(t);}SW.warm(t);return;}
+const on=h=>document.documentElement.classList.contains('ph')?SCENE(h.box.id==='villaStage'?'villaStage':h.sec.id):seen(h.box);
+let last=0,slow=0,warm=0,still=0,ly=-1,odd=0;
+function loop(t){requestAnimationFrame(loop);if(!ready)return;const h=HOSTS.find(h=>on(h));if(scrollY!==ly){ly=scrollY;still=t;}const rest=!warm&&t-still>1500;if(rest&&(odd^=1))return;if(warm>0){warm--;const w=HOSTS[warm%3];if(!h){go(w);w.draw(t);}SW.warm(t);return;}
  SW.draw(t);if(!h){last=t;return;}if(h!==H1)go(h);
- const dt=t-last;last=t;if(dt>24&&dt<120){if(++slow>50&&PR>1){PR=Math.max(1,PR-.25);layout();SW.pr(PR);slow=0;}}else slow=Math.max(0,slow-1);h.draw(t);}
+ const dt=t-last;last=t;if(rest){}else if(dt>24&&dt<120){if(++slow>50&&PR>1){PR=Math.max(1,PR-.25);layout();SW.pr(PR);slow=0;}}else slow=Math.max(0,slow-1);h.draw(t);}
 let rz=0;addEventListener('resize',()=>{layout();SW.size();clearTimeout(rz);rz=setTimeout(()=>{layout();},250);});
 /* --- ХОЛМЫ: слои сосен в тумане, дорога из SVG идёт по гребню --- */
 const hills=(()=>{const hs=new THREE.Scene(),hc=new THREE.Camera(),X={uA:{value:null},uB:{value:null},uAd:{value:null},uBd:{value:null},uCh:{value:new THREE.Vector2(.9,.5)},uK:{value:.07},uLit:{value:0},uT:U.uT,uQ:{value:0},uAs:{value:1.7}};
