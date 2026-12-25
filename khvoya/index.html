@@ -215,6 +215,7 @@ br.mb{display:none}
 
 /* движение: стартовые состояния */
 .has-motion .hero .strip{opacity:0}
+.has-motion:not(.go) #title,.has-motion:not(.go) .meta dl{visibility:hidden}   /* пока шрифты грузятся, заголовок не мелькает до своего выезда */
 /* переходы: следующий экран наезжает, предыдущий уходит вдвое медленнее и темнеет */
 .rule,.host,.dates{background:var(--paper)}
 .dates{padding-bottom:160px}
@@ -515,6 +516,7 @@ main{overflow-x:clip}
 </main>
 
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<link rel="modulepreload" href="./lib/three.module.min.js">
 <script src="./lib/gsap.min.js"></script>
 <script src="./lib/ScrollTrigger.min.js"></script>
 <script src="./lib/SplitText.min.js"></script>
@@ -616,15 +618,22 @@ window.SCENE=phOn;
 if(MOB()){const F={hero:['.hero-img','.hero-in'],day:['.day-in'],villaStage:['#villaStage'],finale:['#finaleIn']};
   const show=()=>{for(const id in F){const v=phOn(id)?'':'hidden';F[id].forEach(q=>{const e=$(q);if(e.style.visibility!==v)e.style.visibility=v;});}};
   show();addEventListener('scroll',show,{passive:true});addEventListener('resize',show);addEventListener('load',show);}
+/* порядок запуска: сначала спокойно выезжает первый экран, и только потом собирается 3D.
+   Раньше 3D собиралось прямо во время выезда, и заголовок с записками дёргались.
+   Если человек сразу листает вниз, 3D начинает собираться раньше */
+const INTRO_3D=2.3;   // через сколько секунд после начала выезда собирать 3D
+if(!motion)document.documentElement.classList.add('go');
+window.INTRO=!motion?Promise.resolve():new Promise(done=>{window.introDone=done;setTimeout(done,7000);
+  const far=()=>{if(scrollY>innerHeight*.3){removeEventListener('scroll',far);done();}};addEventListener('scroll',far,{passive:true});far();});
 if(motion){
   document.fonts.ready.then(()=>{
-    const E='expo.out';
+    const E='expo.out', intro=gsap.timeline({paused:true});
     /* главный экран: фото медленно отъезжает, буквы встают, полоски кладутся как бумага */
-    gsap.fromTo('#heroImg',{scale:1.18},{scale:1,duration:2.6,ease:'power3.out'});
+    intro.fromTo('#heroImg',{scale:1.18},{scale:1,duration:2.6,ease:'power3.out'},0);
     const t=$('#title'); t.innerHTML=[...'khvoya'].map(c=>'<span style="display:inline-block">'+c+'</span>').join('')+'<span class="star" style="display:inline-block">*</span>'; placeGloss();
-    gsap.from('#title span',{yPercent:100,opacity:0,duration:1.4,ease:E,stagger:.06,delay:.2});
-    gsap.fromTo('.hero .strip',{opacity:0,y:-30,rotate:(k)=>[-6,5,-4][k%3]},{opacity:1,y:0,rotate:(k)=>[-.8,.5,-.3][k%3],duration:.9,ease:'back.out(1.6)',stagger:.14,delay:.9});
-    gsap.from('.meta dl',{opacity:0,y:16,duration:.8,ease:E,stagger:.08,delay:1.3});
+    intro.from('#title span',{yPercent:100,opacity:0,duration:1.4,ease:E,stagger:.06},.2);
+    intro.fromTo('.hero .strip',{opacity:0,y:-30,rotate:(k)=>[-6,5,-4][k%3]},{opacity:1,y:0,rotate:(k)=>[-.8,.5,-.3][k%3],duration:.9,ease:'back.out(1.6)',stagger:.14},.9);
+    intro.from('.meta dl',{opacity:0,y:16,duration:.8,ease:E,stagger:.08},1.3); document.documentElement.classList.add('go');
     if(!MOB())gsap.to('#heroImg',{yPercent:12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
 
     /* переходы между экранами */
@@ -691,6 +700,13 @@ if(motion){
 
     ScrollTrigger.sort(); ScrollTrigger.refresh();
     gsap.fromTo('.trip .note',{y:-40,rotate:-8,opacity:0},{y:0,rotate:k=>[-1,.8,-.4][k],opacity:1,duration:.9,ease:'back.out(1.5)',stagger:.12,scrollTrigger:{trigger:'.trip',start:'top 80%'}});
+
+    /* выезд начинается, когда всё выше уже готово и фото раскрыто (фото ждём не дольше 0,4 с).
+       Если кадр всё же задержался, движение продолжается с того же места, а не перепрыгивает */
+    const hi=$('#heroImg');
+    Promise.race([hi.decode?hi.decode().catch(()=>{}):0,new Promise(r=>setTimeout(r,400))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      gsap.ticker.lagSmoothing(50,33); intro.play();
+      gsap.delayedCall(INTRO_3D,()=>{window.introDone();if(!MOB())gsap.ticker.lagSmoothing(0);});})));
   });
 }
 </script>
@@ -698,7 +714,8 @@ if(motion){
 /* СТЕНА ВИЛЛЫ. Настоящая объёмная сцена: штукатурка, глубокое окно, ставни, подоконник.
    Солнце заходит через соседнее окно: пятно света с тенями сосен ползёт по стене весь день,
    в дождь по нему бегут струи, вечером стену освещает камин. */
-import * as THREE from 'three';
+await window.INTRO;   // ждём, пока выедет первый экран
+const THREE=await import('three');
 const day=document.getElementById('day'),inn=day.querySelector('.day-in'),anchor=document.getElementById('window');
 /* ПАРАМЕТРЫ СВЕТА ПО ЧАСАМ
    wall – цвет стены, amb – свет в тени, sun – цвет и сила солнца, L – откуда светит,
