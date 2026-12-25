@@ -730,6 +730,7 @@ const WORKS = [
   { title: ['The Code', 'Hotel & Spa'], type: ['Website concept', 'Boutique hotel, Da Nang'], year: '2026', note: ['Facade grid, Motion, Booking'], img: 'tc', case: 'tc' },
   { title: ['Sona', 'sound bath'], type: ['Landing page concept', 'Sound bath, Da Nang'], year: '2026', note: ['3D in code, Sound, Motion'], img: 'so', case: 'so' },
   { title: ['PDA', 'Architecture', 'redesign'], type: ['Studio website', 'Redesign concept'], year: '2026', note: ['Architecture, Paris, Motion'], img: 'pda', case: 'pda' },
+  { title: ['Khvoya', 'retreat'], type: ['Landing page concept', 'Yoga retreat, Dalat'], year: '2026', note: ['3D in code, Motion, Mobile'], img: 'kh', case: 'kh' },
   { title: ['Kristina', 'Kavalevich'], type: ['Developer portfolio'], year: '2024', note: ['Personal site, Dark UI, Frontend'], img: 'kristina', case: 'kristina' },
   { title: ['Morimoto', 'Naoki, sui'], type: ['Album page', 'Ambient, music release'], year: '2024', note: ['Ambient-style landing page'], img: 'sui', case: 'sui' },
   { title: ['Kirtan Puri', 'retreat'], type: ['Event landing', 'Kirtan retreat in Puri'], year: '2026', note: ['RU / EN, Registration, Analytics'], img: 'pu', case: 'pu' },
@@ -1018,6 +1019,21 @@ const CASES = {
       <div class="case__pair">${shot(4, 'The evening, minute by minute', { v: 'case-so-v2', w: 1440, h: 900, alt: 'Screen recording: 34,000 particles gather into a handpan, a bowl pattern, a gong and a line of silence' })}
         ${note('The programme is told by 34,000 particles: they gather into a handpan, a gong, then one straight line for silence. The event, the host and the prices are fictional. Photos: Unsplash.')}</div>
       <div class="case__right"><div class="case__shots">${shot(5, 'Through the words to the questions', { v: 'case-so-v3', w: 1440, h: 900, alt: 'Screen recording: a flight through rings of words into the questions people ask before a sound bath' })}</div></div>
+      ${END}`
+  },
+  kh: {
+    facts: [['Project', 'Retreat landing page'], ['Year', '2026'], ['Role', 'Concept, design, front-end'], ['Status', 'Personal concept, non-commercial']],
+    link: 'https://antonshatkovski.com/khvoya/',
+    text: ['A seven-day retreat in a 1930s villa in the pine hills above Dalat. The house has one rule: nobody talks until noon. So people leave each other notes, and the site speaks the same way, in short lines on strips of paper.',
+      'The day goes by in one window. Fog at half past six, rain at three, a candle at eight, and each time the shutters close and open on different light. The wall, the sun with its pine shadows and the hills along the road are drawn in code.'],
+    body: c => `<div class="case__top">${info(c)}<div class="case__shots">
+        ${shot(1, 'One window, one day', { v: 'case-kh-v1', w: 1440, h: 900, alt: 'Screen recording: shutters close and open while the hours change from fog at 6:30 to candlelight at 20:00' })}
+        ${shot(2, 'Notes instead of talking', { src: 'case-kh-notes.webp', w: 1440, h: 900, alt: 'Handwritten notes on a sunlit plaster wall next to the headline: nobody talks until noon' })}
+      </div></div>
+      ${shot(3, 'Pine needles', { src: 'case-kh-hero.webp', w: 2400, h: 1500, alt: 'First screen: the word khvoya over a pine forest in the evening sun' }, 'case__wide')}
+      <div class="case__pair">${shot(4, 'The same house on a phone', { src: 'case-kh-phone.webp', w: 1440, h: 900, alt: 'Three phone screens on the plaster wall: the window at noon, the road to the villa and the closed shutters' })}
+        ${note('The phone version has its own layout, with the clock under the window and the road above the facts. The retreat, Liza, the dates and the prices are fictional. Photos: Unsplash.')}</div>
+      <div class="case__right"><div class="case__shots">${shot(5, 'The road up from the airport', { v: 'case-kh-v2', w: 1440, h: 900, alt: 'Screen recording: a car climbs a road through foggy hills, and the windows of the villa light up when it arrives' })}</div></div>
       ${END}`
   },
   ja: {
@@ -1520,7 +1536,7 @@ tickClock(); setInterval(tickClock, 20000);
 function loader(done){
   const ld = document.getElementById('loader'), logo = document.getElementById('ldLogo'), realLogo = document.querySelector('.logo');
   const u = U(), vw = innerWidth, vh = innerHeight;
-  const pics = ['ti', 'vk', 'tc', 'so', 'pda', 'kristina', 'sui', 'pu', 'wimhof', 'sup', 'ja', 'pb'];
+  const pics = ['ti', 'vk', 'tc', 'so', 'pda', 'kh', 'kristina', 'sui', 'pu', 'wimhof', 'sup', 'ja', 'pb'];
   let seen = false; try { seen = sessionStorage.getItem('ld') === '1'; sessionStorage.setItem('ld', '1'); } catch (e) {}
   const N = isMobile() ? 5 : 12, D = isMobile() ? 1.9 : 1.6, GAP = isMobile() ? .2 : .09; /* на телефоне заставка ~4.3 с, пролёты мягче и длиннее (раньше ~2.5 с мелькали) */
   ld.insertAdjacentHTML('afterbegin', Array.from({ length: N }, (_, i) => `<span class="ld-card"><img src="assets/d/prev-${pics[i % pics.length]}.webp" alt=""></span>`).join('')
