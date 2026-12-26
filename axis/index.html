@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="theme-color" content="#A9A69F"><title>Axis – alignment yoga studio</title><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="description" content="Yoga studio website concept. Design and development by Anton Shatkovski"><meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:title" content="Axis – alignment yoga studio"><meta property="og:description" content="Yoga studio website concept. Design and development by Anton Shatkovski"><meta property="og:url" content="https://antonshatkovski.com/axis/"><meta property="og:image" content="https://antonshatkovski.com/axis/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500&display=swap" rel="stylesheet">
+<style>
+/* ПАРАМЕТРЫ ВЁРСТКИ. Лист 1440 × 810, сетка 8 × 4, поле 30, промежуток 10, шаг строки 20, ряд 180.
+   Фигура, коврик и солнце стоят по центру листа, тексты держат края. */
+:root{--ink:#141414;--wall:#A5A9A1;--u:min(100vw / 1440, 100vh / 810);--line:calc(20*var(--u));--gap:calc(10*var(--u));--m:calc(30*var(--u))}
+*{box-sizing:border-box}html,body{margin:0;background:var(--wall);color:var(--ink)}html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.sheet{position:fixed;left:calc((100vw - 1440*var(--u))/2);top:calc((100vh - 810*var(--u))/2);width:calc(1440*var(--u));height:calc(810*var(--u));
+  display:grid;grid-template:repeat(4,minmax(0,1fr))/repeat(8,minmax(0,1fr));gap:var(--gap);padding:var(--m);
+  font:500 calc(18*var(--u))/var(--line) Archivo,Helvetica,Arial,sans-serif;letter-spacing:-.012em;-webkit-font-smoothing:antialiased}
+h1,p,ul,dl,dd,dt{margin:0;padding:0;font:inherit}ul{list-style:none}
+p,ul{text-box:trim-both cap alphabetic}
+/* верх букв a, x, s стоит на линии сетки, точка над i выходит выше */
+h1 svg{display:block;width:calc(170*var(--u));height:auto}h1 .l:first-child{margin-top:calc(-19.3*var(--u));margin-bottom:calc(16*var(--u))}
+.logo{display:block;width:max-content}
+.wait .sheet{visibility:hidden}.ready h1 .l,.ready ul .l{clip-path:none}
+a{color:inherit;text-decoration:none}a:hover,.go{text-decoration:underline;text-decoration-thickness:.09em;text-underline-offset:.18em}a:focus-visible{outline:3px solid;outline-offset:4px}
+.end{align-self:end}dl{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--gap)}dl>:nth-last-child(-n+2){text-box:trim-end cap alphabetic}
+/* имя позы и дыхание стоят прямо на линии пола */
+.big{align-self:end;font-size:calc(56*var(--u));line-height:calc(50*var(--u));letter-spacing:-.045em;margin-left:-.04em;margin-bottom:calc(-7*var(--u));white-space:nowrap}
+.big span,.en span{display:block;overflow:clip;overflow-clip-margin:0;height:1lh}.big span{padding-bottom:0;clip-path:inset(-.02em -1em -.16em -.1em);overflow:visible}
+i{display:block;font-style:normal}
+.en{margin-top:calc(8*var(--u))}
+/* сцены: строки выезжают из-под своей линии */
+.s{pointer-events:none}.s a{pointer-events:auto}.s.off{visibility:hidden}
+.l{display:block;clip-path:inset(-.12em -1em -.24em -.1em)}.l>i{will-change:transform}
+.h{font-size:calc(56*var(--u));line-height:calc(50*var(--u));letter-spacing:-.045em;margin-left:-.04em;white-space:nowrap}
+.n{font-size:calc(138*var(--u));line-height:calc(100*var(--u));letter-spacing:-.055em;margin-left:-.05em;white-space:nowrap}
+.x{font-size:calc(242*var(--u));line-height:calc(180*var(--u));letter-spacing:-.06em;margin-left:-.075em;white-space:nowrap}.x a:focus-visible{outline:none}.x a{position:relative;display:inline-block}.x a:hover{text-decoration:none}.x a::after{content:'';position:absolute;left:.075em;right:.05em;top:calc(222*var(--u));height:calc(8*var(--u));background:currentColor;transform:scaleX(0);transform-origin:0 0;transition:transform .45s cubic-bezier(.2,.7,.2,1)}.x a:hover::after,.x a:focus-visible::after{transform:none}
+.h.end{margin-bottom:0}.n p{font-size:calc(18*var(--u))}
+#axis{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke-width:2}
+.grid{position:absolute;inset:0;padding:var(--m);display:none;grid-template:repeat(4,minmax(0,1fr))/repeat(8,minmax(0,1fr));gap:var(--gap);pointer-events:none}.grid i{background:rgba(255,40,90,.12);outline:1px solid rgba(255,40,90,.6);outline-offset:-1px}.g .grid{display:grid}
+/* запись: выбранная строка отмечена кружком, строка сдвигается и уступает ему место */
+button,input{all:unset;box-sizing:border-box}.s button,.s input{pointer-events:auto;cursor:pointer}.s.off button,.s.off input{pointer-events:none}
+.o{display:block;position:relative;width:max-content;min-width:100%}.o b{position:absolute;left:.045em;top:calc(6*var(--u));width:calc(38*var(--u));height:calc(38*var(--u));border-radius:50%;background:currentColor;transform:scale(0);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.o span{display:inline-block;transition:transform .45s cubic-bezier(.2,.8,.2,1)}.o em{font-style:normal}#days .o span{width:calc(347.5*var(--u))}#days,#levels{text-box:normal;margin-bottom:calc(-7*var(--u))}
+.o[aria-pressed=true] b{transform:none}.o[aria-pressed=true] span{transform:translateX(calc(50*var(--u)))}.o:hover:not([aria-pressed=true]) b,.o:focus-visible:not([aria-pressed=true]) b{transform:scale(.36)}.o:hover:not([aria-pressed=true]) span,.o:focus-visible:not([aria-pressed=true]) span{transform:translateX(calc(50*var(--u)))}
+.o:focus-visible span{text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.1em}
+#who{text-box:normal;line-height:calc(56*var(--u));display:block;position:relative;top:calc(9.5*var(--u));width:calc(655*var(--u));height:calc(56*var(--u));margin-left:.04em;cursor:text;caret-color:var(--ink);background:linear-gradient(var(--ink),var(--ink)) 0 100%/100% calc(2*var(--u)) no-repeat;transition:background-size .3s}#who:focus{background-size:100% calc(4*var(--u))}#who::placeholder{color:var(--ink);opacity:.62}
+.h .go{text-decoration-thickness:.05em;text-underline-offset:.12em}.go:focus-visible{text-decoration-thickness:.14em}
+.t{display:inline-block}.t.roll{animation:roll .5s cubic-bezier(.2,.8,.2,1)}@keyframes roll{from{transform:translateY(150%)}}
+/* курсор: чернильный кружок, как голова фигуры; на логотипе и крупной ссылке раскрывается в кольцо, на мелких сжимается, чтобы не закрывать слово */
+#cur{position:fixed;left:0;top:0;z-index:9;pointer-events:none;opacity:0;transition:opacity .2s}
+#cur i{position:absolute;width:72px;height:72px;left:-36px;top:-36px;border-radius:50%;box-sizing:border-box;border:36px solid var(--ink);outline:8px solid rgba(248,246,239,.9);transform:scale(.2);transition:transform .32s cubic-bezier(.2,.8,.2,1),border-width .32s cubic-bezier(.2,.8,.2,1),outline-width .32s}
+.dot,.dot *{cursor:none!important}.dot #cur.on{opacity:1}#cur.small i{transform:scale(.1)}#cur.link i{transform:none;border-width:2px;outline-width:1.5px}#cur.down i{transform:scale(.14)}#cur.link.down i{transform:scale(.8)}
+.menu,.edge{display:none}
+/* ТЕЛЕФОН: вертикальный лист 390 × 640, поле 16. Пол комнаты всегда на 60% высоты, тексты отсчитываются от него (--f) */
+@media (max-aspect-ratio:17/20){
+:root{--u:min(100vw / 390, 100svh / 640);--line:calc(18*var(--u));--m:calc(16*var(--u));--f:60svh}
+canvas{height:100lvh}.sheet{left:0;top:0;width:100vw;height:100svh;display:block;padding:0;font-size:calc(15*var(--u))}
+.sheet>:not(.grid,#axis,#nav){position:absolute}.sheet>.s,.sheet>.big,.sheet>.en{left:var(--m)}
+h1{left:var(--m);top:var(--m);z-index:7}h1 svg{width:calc(104*var(--u))}h1 .l:first-child{margin-top:calc(-11.8*var(--u));margin-bottom:calc(10*var(--u))}
+.edge{display:block}.menu{display:block;right:0;top:0;padding:calc(13*var(--u)) var(--m) calc(20*var(--u)) calc(30*var(--u));z-index:7;font-size:calc(18*var(--u));cursor:pointer}
+.edge{position:fixed;left:0;right:0;height:3px;background-color:var(--tone,#A9A69F);z-index:9;pointer-events:none}.edge.a{top:0}.edge.z{bottom:0}#nav{position:absolute;left:0;top:0;width:100vw;height:100svh;z-index:6;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--m);padding-bottom:calc(26*var(--u));font-size:calc(46*var(--u));line-height:calc(50*var(--u));letter-spacing:-.045em;visibility:hidden;transition:visibility 0s .4s}
+#nav::before{content:'';position:absolute;inset:0;height:100lvh;background:color-mix(in srgb,var(--tone,#A9A69F) 66%,transparent);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);opacity:0;transition:opacity .4s}
+#nav li{position:relative}#nav a{display:block}#nav .l>i{transform:translateY(120%);transition:transform .35s cubic-bezier(.6,0,.8,.3)}
+#nav.open{visibility:visible;transition:none}#nav.open::before{opacity:1}#nav.open .l>i{transform:none;transition:transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*.035s)}
+.ready ul .l{clip-path:inset(-.12em -1em -.24em -.1em)}
+.h,.big{font-size:calc(36*var(--u));line-height:calc(34*var(--u))}
+.big{top:calc(var(--f) + 58*var(--u));margin-bottom:0}.sheet>.big+.big{left:auto;right:var(--m);top:calc(var(--f) + 92*var(--u))}.en{top:calc(var(--f) + 126*var(--u))}
+[data-k="0"],[data-k="1"],[data-k="17"],[data-k="18"],[data-k="27"],[data-k="28"],[data-k="30"]{display:none!important}
+dl.s{width:calc(150*var(--u))}[data-k="2"],[data-k="3"],[data-k="6"],[data-k="8"],[data-k="19"],[data-k="20"],[data-k="22"],[data-k="24"],[data-k="26"],[data-k="40"],[data-k="41"]{bottom:var(--m)}
+.sheet>[data-k="3"],.sheet>[data-k="20"]{left:calc(50vw + 4*var(--u))}
+.sheet>[data-k="4"]{left:auto;right:var(--m);top:calc(62*var(--u));font-size:calc(96*var(--u));line-height:calc(80*var(--u))}
+/* заголовок стоит сразу над своим текстом, вместе они один блок внизу листа */
+[data-k="5"],[data-k="7"]{bottom:calc(85*var(--u))}[data-k="21"],[data-k="23"],[data-k="25"]{bottom:calc(67*var(--u))}[data-k="9"],[data-k="36"]{top:calc(122*var(--u))}
+[data-k="10"],[data-k="11"],[data-k="12"],[data-k="13"],[data-k="14"],[data-k="15"]{padding:0!important;font-size:calc(36*var(--u));line-height:calc(34*var(--u));letter-spacing:-.045em;margin-left:-.04em}
+[data-k="10"],[data-k="11"]{top:calc(var(--f) + 72*var(--u))}[data-k="12"],[data-k="13"]{top:calc(var(--f) + 110*var(--u))}[data-k="14"],[data-k="15"]{top:calc(var(--f) + 148*var(--u))}
+.sheet>[data-k="11"],.sheet>[data-k="13"],.sheet>[data-k="15"]{left:auto;right:var(--m)}
+.x{font-size:calc(104*var(--u));line-height:calc(90*var(--u))}[data-k="16"]{top:calc(126*var(--u))}.x a::after{display:none}
+[data-k="37"]{top:calc(166*var(--u));font-size:calc(86*var(--u));line-height:calc(80*var(--u))}
+/* запись */
+#days,#levels,[data-k="34"],[data-k="35"]{font-size:calc(30*var(--u));line-height:calc(34*var(--u));margin-bottom:0}#days{top:calc(118*var(--u))}#levels{top:calc(var(--f) + 65*var(--u))}
+.o{width:calc(100vw - 2*var(--m));display:flex}#days .o span{width:auto;flex:1}.o b{width:calc(21*var(--u));height:calc(21*var(--u));top:calc(6.5*var(--u))}
+.o[aria-pressed=true] span,.o:hover:not([aria-pressed=true]) span,.o:focus-visible:not([aria-pressed=true]) span{transform:translateX(calc(28*var(--u)))}.o:not([aria-pressed=true]):hover:not(:focus-visible) span{transform:none}.o:not([aria-pressed=true]):hover:not(:focus-visible) b{transform:scale(0)}
+[data-k="33"]{top:calc(var(--f) + 168*var(--u));font-size:calc(24*var(--u))}#who{top:0;width:calc(100vw - 2*var(--m));height:calc(36*var(--u));letter-spacing:-.03em}
+[data-k="34"],[data-k="35"],[data-k="31"]{bottom:var(--m)}.sheet>[data-k="35"]{left:auto;right:var(--m)}
+.sheet>[data-k="31"]{left:calc(80*var(--u));width:calc(80*var(--u));font-size:calc(13*var(--u));line-height:calc(14*var(--u))}
+p.end:not(.h),[data-k="6"],[data-k="8"]{text-box:trim-end cap alphabetic}[data-k="31"]{text-box:normal}[data-k="31"] .t{display:block}[data-k="38"]{bottom:calc(106*var(--u))}[data-k="39"]{bottom:calc(61*var(--u))}.sheet>[data-k="41"]{left:auto;right:var(--m)}
+}
+</style></head><body class="wait">
+<canvas id="room" role="img" aria-label="A simple black figure practises yoga on a green mat in a sunlit room."></canvas>
+<div id="track"></div>
+<i class="edge a"></i><i class="edge z"></i><main class="sheet">
+<svg id="axis" viewBox="0 0 1440 810" aria-hidden="true"><g fill="#F8F6EF"><path id="pap" stroke="#F8F6EF" fill="none"/><g id="dot"></g></g><path id="ink" stroke="#141414"/></svg>
+<h1 style="grid-area:1/1/2/3"><span class="l"><i><a class="logo" href="#practice" aria-label="Axis, back to the start"><svg viewBox="0 0 511.25 238" role="img" aria-label="Axis" fill="none" stroke="#141414" stroke-width="38"><circle cx="90" cy="148" r="71"/><path d="M161 58V238M366.5 58V238"/><circle cx="366.5" cy="19" r="19" fill="#141414" stroke="none"/><path d="M488.5 96.6A35.5 35.5 0 1 0 456.75 148A35.5 35.5 0 1 1 425 199.4"/><path fill="#141414" stroke="none" d="M194.7 58H237.8L332.8 238H289.7ZM289.7 58H332.8L237.8 238H194.7Z"/></svg></a></i></span><span class="l"><i>Alignment</i></span><span class="l"><i>yoga studio</i></span></h1>
+<button class="menu" aria-expanded="false" aria-controls="nav"><span class="l"><i>Menu</i></span></button>
+<ul id="nav" style="grid-area:1/8/2/9"><li><span class="l"><i><a href="#practice">Practice</a></i></span></li><li><span class="l"><i><a href="#alignment">Alignment</a></i></span></li><li><span class="l"><i><a href="#props">Props</a></i></span></li><li><span class="l"><i><a href="#studio">Studio</a></i></span></li><li><span class="l"><i><a href="#teacher">Teacher</a></i></span></li><li><span class="l"><i><a href="#schedule">Schedule</a></i></span></li><li><span class="l"><i><a href="#book">Booking</a></i></span></li></ul>
+<div class="big" style="grid-area:3/1/4/4"><span><i></i></span><span><i></i></span></div>
+<div class="big" style="grid-area:3/8/4/9"><span><i></i></span></div>
+<div class="en" style="grid-area:4/1/5/3"><span><i></i></span></div>
+<p class="end s" data-k="0" data-s="0" style="grid-area:4/1/5/3">Surya Namaskar,<br>the sun salutation,<br>one breath per pose.</p>
+<p class="end s" data-k="1" data-s="0" style="grid-area:4/3/5/5">Mats, belts<br>and blocks are<br>in the studio.</p>
+<dl class="end s" data-k="2" data-s="0" style="grid-area:4/5/5/7"><dt>Tuesday</dt><dd>19:00</dd><dt>Thursday</dt><dd>19:00</dd><dt>Saturday</dt><dd>10:00</dd></dl>
+<p class="end s" data-k="3" data-s="0" style="grid-area:4/8/5/9">First class<br>90 minutes<br><a class="go" href="#book">Book a place</a></p>
+
+<p class="n s" data-k="4" data-s="1" style="grid-area:1/5/2/8">67°</p>
+<p class="h end s" data-k="5" data-p='Hands, shoulders,<br>hips: one line' data-s="1" style="grid-area:3/1/4/4">Hands,<br>shoulders,<br>hips: one line</p>
+<p class="s" data-k="6" data-s="1" style="grid-area:2/7/3/9">The angle at the hips is different<br>for everyone. The line from hands<br>to hips stays straight.</p>
+
+
+
+
+
+<p class="h end s" data-k="7" data-p='Can’t reach the floor?<br>Use a block' data-s="2" style="grid-area:3/1/4/4">Can’t reach<br>the floor?<br>Use a block</p>
+<p class="s" data-k="8" data-s="2" style="grid-area:2/1/3/4">A cork block on its side is 15 cm high.<br>The arms stay straight,<br>the back stays long.</p>
+
+<p class="h s" data-k="9" data-s="6" style="grid-area:1/4/2/7">Three classes<br>a week</p>
+<p class="end s" data-k="10" data-s="6" style="grid-area:4/1/5/3;padding-bottom:calc(114*var(--u))">Tuesday</p><p class="n end s" data-k="11" data-s="6" style="grid-area:4/1/5/3">19:00</p>
+<p class="end s" data-k="12" data-s="6" style="grid-area:4/4/5/6;padding-bottom:calc(114*var(--u))">Thursday</p><p class="n end s" data-k="13" data-s="6" style="grid-area:4/4/5/6">19:00</p>
+<p class="end s" data-k="14" data-s="6" style="grid-area:4/7/5/9;padding-bottom:calc(114*var(--u))">Saturday</p><p class="n end s" data-k="15" data-s="6" style="grid-area:4/7/5/9">10:00</p>
+
+<p class="x s" data-k="16" data-p='<a href="#book">Book</a><br><a href="#book">a place</a>' data-s="7" style="grid-area:2/1/3/9"><a href="#book">Book a place</a></p>
+<p class="end s" data-k="17" data-s="7" style="grid-area:4/1/5/3">Savasana,<br>rest at the end<br>of every class.</p>
+<p class="end s" data-k="18" data-s="7" style="grid-area:4/3/5/5">Mats, belts<br>and blocks are<br>in the studio.</p>
+<dl class="end s" data-k="19" data-s="7" style="grid-area:4/5/5/7"><dt>Tuesday</dt><dd>19:00</dd><dt>Thursday</dt><dd>19:00</dd><dt>Saturday</dt><dd>10:00</dd></dl>
+<p class="end s" data-k="20" data-s="7" style="grid-area:4/8/5/9">First class<br>90 minutes</p>
+<p class="h s" data-k="21" data-s="3" style="grid-area:1/4/2/7">The studio</p>
+<p class="end s" data-k="22" data-s="3" style="grid-area:4/1/5/4">Mats, belts and blocks<br>are in the studio.</p>
+
+<p class="h end s" data-k="23" data-p='Everyone works<br>at their level' data-s="4" style="grid-area:4/1/5/6">Everyone works at their level</p>
+<p class="end s" data-k="24" data-s="4" style="grid-area:4/6/5/9">The pose is the same,<br>only the depth is different.</p>
+
+<p class="h end s" data-k="25" data-p='The teacher looks<br>from the side' data-s="5" style="grid-area:4/1/5/6">The teacher looks from the side</p>
+<p class="end s" data-k="26" data-s="5" style="grid-area:4/6/5/9">First the feet and hands,<br>then the hips, then the back.</p>
+<!-- ЗАПИСЬ: data-m – шаг: 0 закат, 1 выбор, 2 готово. Цены и условия придуманы для концепта -->
+<p class="s" data-k="27" data-s="7" data-m="1" style="grid-area:2/1/3/3">Day</p>
+<p class="s" data-k="28" data-s="7" data-m="1" style="grid-area:2/3/3/4">Time</p>
+<p class="h end s" data-k="29" data-s="7" data-m="1" id="days" style="grid-area:2/1/3/4"><button class="o"><b></b><span>Tuesday</span><em>19:00</em></button><br><button class="o"><b></b><span>Thursday</span><em>19:00</em></button><br><button class="o"><b></b><span>Saturday</span><em>10:00</em></button></p>
+<p class="s" data-k="30" data-s="7" data-m="1" style="grid-area:2/6/3/7">Level</p>
+<p class="s" data-k="31" data-s="7" data-m="1" style="grid-area:2/7/3/9"><span class="t" id="what">One class, 90 minutes</span></p>
+<p class="h end s" data-k="32" data-s="7" data-m="1" id="levels" style="grid-area:2/6/3/9"><button class="o"><b></b><span>First time</span></button><br><button class="o"><b></b><span>Some practice</span></button><br><button class="o"><b></b><span>Every week</span></button></p>
+<p class="h end s" data-k="33" data-s="7" data-m="1" style="grid-area:4/1/5/5"><input id="who" type="text" maxlength="40" autocomplete="off" spellcheck="false" aria-label="Your name and phone" placeholder="Your name and phone"></p>
+<p class="h end s" data-k="34" data-s="7" data-m="1" style="grid-area:4/5/5/6"><span class="t" id="price">€15</span></p>
+<p class="h end s" data-k="35" data-s="7" data-m="1" style="grid-area:4/6/5/9"><button class="go" id="send">Book a place</button></p>
+
+<p class="h s" data-k="36" data-s="7" data-m="2" style="grid-area:1/4/2/7">See you on</p>
+<p class="x s" data-k="37" data-s="7" data-m="2" style="grid-area:2/1/3/9"><span id="day2" style="display:inline-block">Tuesday</span></p>
+<p class="end s" data-k="38" data-s="7" data-m="2" style="grid-area:4/1/5/3"><span id="sum">19:00, first time</span><br><span id="sum2">€15</span></p>
+<p class="end s" data-k="39" data-s="7" data-m="2" style="grid-area:4/3/5/5">Please come<br>ten minutes early.</p>
+<p class="end s" data-k="40" data-s="7" data-m="2" style="grid-area:4/5/5/8">This is a concept site,<br>nothing was sent.</p>
+<p class="end s" data-k="41" data-s="7" data-m="2" style="grid-area:4/8/5/9"><button class="go" id="again">Change</button></p>
+<div class="grid" aria-hidden="true"></div>
+</main>
+<script>
+// снимки: ладони, окно, занятие, портрет. Авторы – assets/фото/авторы.md
+const PHOTOS=["img/1.webp","img/2.webp","img/3.webp","img/4.webp"];
+/* ── ПАРАМЕТРЫ ДВИЖЕНИЯ, секунды ── */
+const MOVE=1.35, HOLD=.85;     // одно движение = один вдох или выдох; остановка в позе
+const PAUSE=0, SUNUP=1.5;      // движение начинается сразу: коврик катится, солнце входит в комнату
+const TEXTS=1.45, RISE=1.15;   // когда выезжают надписи и сколько едет каждая строка
+const UNROLL=2.2, AIR=.62, JUMP=118; // коврик раскатывается, фигура его перепрыгивает: время и высота прыжка
+const PH=matchMedia('(max-aspect-ratio:17/20)').matches,DWELL=PH?[.12,.2,.2,.35,.3,.35,.3,.3]:[.4,.08,.08,.3,.3,.3,.35,.4], TRAVEL=PH?[1.1,1.1,1.45,.9,1.4,1.7,1.3]:[1.55,1.55,1.2,1.55,1.55,1.55,1.55], SOFT=PH?13:7; // прокрутка: остановка и переезд в высотах окна, мягкость камеры
+const CORK=997;               // левый край высокого кирпича у стоп
+const LAG=.22;                 // руки чуть отстают от спины, спина от ног
+/* ── ФИГУРА: рост 480 точек. Углы в градусах: 90 вверх, 0 вправо. Звенья: ноги, спина, руки ── */
+// Длины костей постоянные, как у тела: меняются только углы в суставах. Локоть вычисляется сам.
+const LEG=245,BACK=148,ARM=100,NECK=60,W2=19,HEAD=29,FLOOR=635,N=24;
+// leg и back – углы, arm – куда смотрит кисть от плеча, reach – насколько рука выпрямлена, palm – ладонь стоит на полу в точке PALM
+const PALM=866;
+const P=(name,en,breath,o)=>({name,en,breath,x:720,y:FLOOR,leg:90,back:[90,90],arm:-90,reach:200,head:90,palm:0,hold:HOLD,...o});
+const tada=P(['','Tadasana'],'Mountain','Exhale',{hold:1.3}),
+ up=P(['Urdhva','Hastasana'],'Raised arms','Inhale',{back:[90,95],arm:98,head:27}),
+ fold=P(['','Uttanasana'],'Forward fold','Exhale',{leg:91,back:[-8,-54],touch:744,head:-56}),
+ half=P(['Ardha','Uttanasana'],'Half lift','Inhale',{leg:91,back:[3,-1],arm:-130.5,head:8}),
+ plank=P(['Chaturanga','Dandasana'],'Low plank','Exhale',{x:528,y:616.4,leg:12,back:[12,10],palm:1,head:12}),
+ cobra=P(['Urdhva Mukha','Svanasana'],'Upward-facing dog','Inhale',{x:528,y:616,leg:13,back:[30,90],palm:1,head:70}),
+ dog=P(['Adho Mukha','Svanasana'],'Downward-facing dog','Exhale',{x:528,leg:71.27,back:[-41.8,-41.8],palm:1,head:-106,hold:1.9});
+const namaste=P(['','Pranamasana'],'Prayer pose','Exhale',{arm:-22,reach:92,hold:1.3});
+const ROUND=[namaste,up,fold,half,plank,cobra,dog,{...half},{...fold,breath:'Exhale'},{...up,breath:'Inhale'},{...tada,hold:.35}],R=ROUND.length;
+const PLANT=P(['',''],'','',{back:[-8,-32],palm:1,head:-24});   // опора на ладони перед прыжком
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=t=>Math.max(0,Math.min(1,t)), ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const rad=Math.PI/180,pts=new Float32Array((N+1)*2),head=new Float32Array(3);
+// плечо позы: нужно, чтобы узнать угол руки, когда ладонь на полу
+for(const q of[...ROUND,PLANT])if(q.palm||q.touch){const to=q.touch||PALM;let x=q.x+Math.cos(q.leg*rad)*LEG,y=q.y-Math.sin(q.leg*rad)*LEG;for(let i=0;i<8;i++){const a=lerp(q.back[0],q.back[1],i/7)*rad;x+=Math.cos(a)*BACK/8;y-=Math.sin(a)*BACK/8}
+  q.arm=Math.atan2(y-FLOOR,to-x)/rad;q.reach=Math.min(2*ARM,Math.hypot(to-x,FLOOR-y))}
+const j=(t,n)=>ease(clamp(t*(1+LAG)-LAG*n));
+// состояние фигуры: стопа, 16 углов ног и спины, рука, голова; hand – точка, где стоит ладонь
+// в прыжке ладони стоят: сначала опора на руки, потом летят ноги
+function state(A,B,t){if(A.palm!==B.palm&&Math.abs(A.x-B.x)>50)return A.palm?(t<.64?state(A,PLANT,t/.64):state(PLANT,B,(t-.64)/.36)):t<.36?state(A,PLANT,t/.36):state(PLANT,B,(t-.36)/.64);
+  const kl=j(t,0),kb=j(t,.4),ka=j(t,1),q={x:lerp(A.x,B.x,kl),y:lerp(A.y,B.y,kl)-(Math.abs(A.x-B.x)>50?Math.sin(Math.PI*kl)*34:0),a:[]};
+  for(let i=0;i<8;i++)q.a.push(lerp(A.leg,B.leg,kl));for(let i=0;i<8;i++)q.a.push(lerp(lerp(A.back[0],A.back[1],i/7),lerp(B.back[0],B.back[1],i/7),kb));
+  q.arm=lerp(A.arm,B.arm,ka);q.reach=lerp(A.reach,B.reach,ka);q.neck=lerp(A.head-A.back[1],B.head-B.back[1],j(t,.6));q.hand=A.palm&&B.palm?[PALM,A.handY||FLOOR]:null;return q}
+function mix(A,B,t){const kl=j(t,0),kb=j(t,.4),ka=j(t,1);return{x:lerp(A.x,B.x,kl),y:lerp(A.y,B.y,kl)-(A.hand&&B.hand&&Math.abs(A.x-B.x)>50?Math.sin(Math.PI*kl)*Math.abs(A.x-B.x)*.08:0),a:A.a.map((v,i)=>lerp(v,B.a[i],i<8?kl:kb)),
+  arm:lerp(A.arm,B.arm,ka),reach:lerp(A.reach,B.reach,ka),neck:lerp(A.neck,B.neck,j(t,.6)),
+  hand:A.hand&&B.hand?[lerp(A.hand[0],B.hand[0],ka),lerp(A.hand[1],B.hand[1],ease(clamp(t*2)))-(A.hand[1]===B.hand[1]?0:16*Math.sin(Math.PI*clamp(t)))]:null}}
+// наклонная нога стоит на нижнем углу стопы, поэтому не уходит в коврик
+const foot=a=>W2*Math.abs(Math.cos(a*rad))*(t=>t*t*(3-2*t))(clamp((68-(a>90?180-a:Math.abs(a)))/26));
+function build(q,lift=0){let x=q.x,y=Math.min(q.y,FLOOR-foot(q.a[0]))-lift,n=0;const put=()=>{pts[n*2]=x;pts[n*2+1]=y;n++},go=(a,l)=>{x+=Math.cos(a)*l;y-=Math.sin(a)*l;put()};put();
+  for(let i=0;i<8;i++)go(q.a[i]*rad,LEG/8);
+  let dip=0;const H=q.hand;                                    // ладонь стоит: грудь опускается ровно настолько, чтобы рука доставала
+  if(H){const far=d=>{let X=x,Y=y;for(let i=8;i<16;i++){const a=(q.a[i]-d)*rad;X+=Math.cos(a)*BACK/8;Y-=Math.sin(a)*BACK/8}return Math.hypot(H[0]-X,H[1]-Y)-(2*ARM+.5)};
+    if(far(0)>0){let hi=0;while(hi<150&&far(hi)>0)hi+=3;let lo=hi-3;for(let n=0;n<18;n++){const c=(lo+hi)/2;far(c)>0?lo=c:hi=c}dip=hi<150?hi:0}}
+  for(let i=8;i<16;i++)go((q.a[i]-dip)*rad,BACK/8);
+  const sx=x,sy=y;if(q.slide)q.arm=lerp(q.arm,Math.max(q.arm,-Math.asin(clamp((FLOOR-lift-W2-sy)/q.reach))/rad),q.slide);   // садится и ложится: рука поворачивается в плече, ладонь скользит по коврику
+  let hx=sx+Math.cos(q.arm*rad)*q.reach,hy=Math.min(FLOOR-lift,sy-Math.sin(q.arm*rad)*q.reach);if(H)[hx,hy]=H;
+  let vx,vy,m,ex,ey;const bend=()=>{vx=hx-sx;vy=hy-sy;const l=Math.hypot(vx,vy)||1;m=Math.min(l,2*ARM-.0005);vx*=m/l;vy*=m/l;     // дальше длины руки кисть не уходит
+    const h=Math.sqrt(ARM*ARM-m*m/4);ex=sx+vx/2-vy/m*h;ey=sy+vy/2+vx/m*h};bend();                       // локоть
+  if(H){q.arm=Math.atan2(-vy,vx)/rad;q.reach=m}
+  else{const up=FLOOR-lift-foot(Math.atan2(Math.abs(sy+vy-ey),Math.abs(sx+vx-ex))/rad);if(hy>up){hy=up;bend()}
+    if((q.slide||q.a[0]>170)&&hx>CORK-82)for(let i=0;i<8;i++){const c=(sx+vx-ex)/ARM,z=(sy+vy-ey)/ARM,over=hy+W2*(Math.abs(c)+Math.max(0,z))-lerp(FLOOR+2*W2,FLOOR-44.5,smooth((hx-CORK+82)/45));if(over<=0)break;hy-=over;bend()}}   // над кирпичами у стоп ладонь проходит сверху и ложится на верхнюю грань   // свободная рука ложится на коврик, а не проходит сквозь него
+  for(let i=1;i<=4;i++){x=lerp(sx,ex,i/4);y=lerp(sy,ey,i/4);put()}for(let i=1;i<=4;i++){x=lerp(ex,sx+vx,i/4);y=lerp(ey,sy+vy,i/4);put()}
+  const ha=(q.a[15]-dip+q.neck)*rad;head[0]=sx+Math.cos(ha)*NECK;head[1]=sy-Math.sin(ha)*NECK; // голова наклоняется вместе с шеей, за спину не заходит
+  head[2]=HEAD;
+  let o=Math.max(0,head[1]+HEAD-FLOOR);for(let i=4;i<=16;i++)o=Math.max(o,pts[i*2+1]-FLOOR+W2);if(o>.01){for(let i=0;i<=N;i++)pts[i*2+1]-=o;head[1]-=o}return q}
+
+/* ── КОМНАТА ── */
+const ZB=.5,ZF=1.75,TH=7,MATL=330,MATR=1110;          // коврик: ближний и дальний край, толщина, начало и конец
+const FD=`#version 300 es
+precision highp float;out vec4 o;uniform vec2 P[${N+1}];uniform vec3 E;
+void main(){vec2 p=vec2(gl_FragCoord.x,mod(gl_FragCoord.y,705.))/.75+vec2(-400,-300);float d=1e5;
+  for(int i=0;i<${N};i++){vec2 a=P[i],e=P[i+1]-a;float l=length(e);if(l<.01)continue;e/=l;vec2 q=p-a;float t=dot(q,e),s=abs(q.x*e.y-q.y*e.x),r=length(vec2(s,t-clamp(t,0.,l)));
+    if(i==0&&t<l)r=max(s,${W2}.-t-60.*abs(e.y)*clamp(1.-(${FLOOR}.-P[0].y)/7.,0.,1.));if(i==${N-1}&&t>0.)r=max(s,${W2}.+(t-l)-60.*abs(e.y)*clamp(1.-(${FLOOR}.-P[${N}].y)/7.,0.,1.));d=min(d,r);}
+  d=min(d-${W2}.,E.z>0.?length(p-E.xy)-E.z:1e5);o=vec4(clamp(d,-60.,60.),0,0,1);}`;
+const FS=`#version 300 es
+precision highp float;out vec4 o;uniform vec3 BAR;uniform sampler2D T;uniform vec2 R;uniform float U;uniform vec2 O;uniform vec3 S;uniform vec4 Z;uniform float ZR;uniform vec2 Q;uniform vec3 CP;uniform vec4 PR[4];uniform vec2 CR[4];uniform sampler2D T0,T1,T2,T3;uniform vec4 B[2];uniform vec4 WM;
+const float PITCH=1202.*5.6/1440.;
+const float M=5.6/1440.,D=13.,PZ=1.091,PD=.045,K=(D-PZ)/D,H=45.*M*(D-PZ)/PZ,C=H/M,ZB=${ZB},ZF=${ZF},TH=${TH}.,ML=${MATL}.;
+float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}
+float BD=0.;   // какая из четырёх фигур: её выбирает cell()
+float bar(vec2 p){vec2 q=(p-vec2(-400,-300))/vec2(2300,940);return max(texture(T,vec2(q.x,(clamp(q.y,.0008,.9992)+BD)/4.)).r,p.y-${FLOOR}.);}
+float win(vec3 w){float t=(w.x+5.5)/abs(S.x);float y=w.y+t*S.y,z=w.z+t;float s=t*.0135+.002;
+  float a=smoothstep(-s,s,z-Z.x)*smoothstep(-s,s,ZR-z)*smoothstep(-s,s,y-Z.z)*smoothstep(-s,s,Z.w-y);
+  a*=1.-(smoothstep(-s,s,z-Z.y+.034)-smoothstep(-s,s,z-Z.y-.034));float m=mix(Z.z,Z.w,.56);a*=1.-(smoothstep(-s,s,y-m+.034)-smoothstep(-s,s,y-m-.034));return a;}
+vec2 plane(vec3 w){return vec2(720.+w.x/(M*K),590.-((w.y-H)/K+H)/M);}
+float ray(vec3 w,float k){float t=PZ+PD*k-w.z;return t<0.?60.:bar(plane(vec3(w.x+t*S.x,w.y+t*S.y,0.)));}
+// тень фигуры: ищем самое близкое место по всей её толщине, поэтому край без ступенек
+float shade(vec3 w){float d=60.,k=0.,h=.3333;for(int i=-3;i<=3;i++){float c=float(i)*h,e=ray(w,c);if(e<d){d=e;k=c;}}
+  for(int i=0;i<4;i++){h*=.5;float a=max(-1.,k-h),b=min(1.,k+h),x=ray(w,a),y=ray(w,b);if(x<d){d=x;k=a;}if(y<d){d=y;k=b;}}
+  float s=1.2+max(0.,PZ-w.z)*6.;return smoothstep(-s,s,d);}
+// тень рулона
+float rsh(vec3 w){if(Q.y<.5)return 1.;vec2 r=vec2(720.+w.x/M,w.y/M)-vec2(Q.x,Q.y),d=S.xy,n=normalize(d);float al=-dot(r,n);if(al<0.)return 1.;float z=w.z+al/length(d)*M,p=abs(r.x*n.y-r.y*n.x)-Q.y,s=1.5+al*.03;
+  return 1.-(1.-smoothstep(-s,s,p))*smoothstep(ZB-.04,ZB+.04,z)*smoothstep(ZF+.04,ZF-.04,z);}
+// пробковые кирпичи
+bool hit(vec3 p,vec3 d,vec4 b,out float a,out float z,out vec3 n){vec3 c=vec3((b.x-720.)*M*K,(b.y+b.w*.5)*M*K,PZ+.02),h=vec3(b.z*M*K,b.w*.5*M*K,.115),i=1./d,q=(c-p)*i,k=abs(i)*h,t1=q-k,t2=q+k;a=max(max(t1.x,t1.y),t1.z);z=min(min(t2.x,t2.y),t2.z);n=-sign(d)*step(t1.yzx,t1.xyz)*step(t1.zxy,t1.xyz);return z>a&&z>0.;}
+float bsh(vec3 w){float v=1.;for(int i=0;i<2;i++){if(B[i].w<1.)continue;float a,z;vec3 n;hit(w,S,B[i],a,z,n);if(z<.004)continue;float s=.006+max(a,0.)*.05;v*=1.-smoothstep(-s,s,z-max(a,0.));}return v;}
+// коврики стоят в ближней части комнаты, дальше вправо – стена с отпечатками и ещё два коврика
+// места в комнате: 0 – главная фигура, 1 – сосед, дальше сразу стена со снимками (номера с 3)
+float seat(float k){return k>1.5?k+1.:k;}
+float cell(float x){float k=floor(x/PITCH+.5),x0=x-PITCH*k;k=seat(k);BD=k==4.?3.:mod(k,3.);return x0+(k>2.5&&k!=4.&&k!=6.${PH?'&&k!=5.':''}?100.:0.);}
+float box(vec2 p,vec4 r){vec2 d=abs(p-vec2(r.x,r.y+r.w*.5))-vec2(r.z,r.w)*.5;return max(d.x,d.y);}
+vec2 wp(vec3 w,float xr){return vec2(720.+xr/M,w.y/M);}
+float psh(vec3 w,float xr){if(xr<6.3)return 1.;vec3 q=w+S*.12;vec2 p=vec2(720.+(xr+S.x*.12)/M,q.y/M);float v=1.;for(int i=0;i<4;i++)v*=smoothstep(-2.5,4.,box(p,PR[i]));return mix(v,1.,WM.w);}
+vec3 grade(vec3 p){p=pow(p,vec3(2.2));float l=dot(p,vec3(.3,.59,.11));return mix(vec3(l)*vec3(1.02,1.,.96),p,.58)*.95+.012;}
+vec3 lit(vec3 a,float v,vec3 tint,vec3 dusk){return a*(vec3(.42,.43,.405)*dusk+vec3(.60,.578,.54)*tint*v);}
+float ww(float k){k=seat(k);return k==0.||k>2.5?1.:WM.y;}
+// у окон над снимками занятия и учителя свет слева входит плавно, чтобы край не резал фотографию
+float veil(float k,float x){k=seat(k);return k==5.||k==7.?smoothstep(-2.02,.3,x):1.;}
+float WIN(vec3 w,float xr){float k=floor(xr/PITCH+.5),a=xr-k*PITCH,b=a+PITCH;return max(win(vec3(a,w.yz))*ww(k)*veil(k,a),win(vec3(b,w.yz))*ww(k-1.)*veil(k-1.,b))*WM.z;}
+float Yf(float z){return 590.-(H-CP.y*D/(CP.z-z))/M;}
+vec3 cork(vec3 p){vec3 q=p/M;vec2 u=mat2(.8,.6,-.6,.8)*vec2(q.x+q.z*.7,q.y+q.z*.7);float g=ns(u*.5),e=ns(mat2(.6,.8,-.8,.6)*u*1.1+7.),f=ns(u*2.3+3.);return mix(vec3(.62,.52,.44),vec3(1.),smoothstep(.12,.42,e*.6+g*.4))*(.88+.12*g+.14*(f-.3));}
+vec3 L(vec3 c){c/=255.;return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}
+void main(){vec2 px=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y)/U-O;float aa=.6/U;vec3 c,w;
+  vec3 GA=L(vec3(62,134,84)),GS=L(vec3(116,210,134))-GA;float dy=WM.x;   // день: утро 0, полдень .4, золотой час .8, закат 1
+  vec3 tint=dy<.4?mix(vec3(.93,.985,1.05),vec3(1.02,1.,.95),dy/.4):dy<.8?mix(vec3(1.02,1.,.95),vec3(1.,.83,.58),(dy-.4)/.4):mix(vec3(1.,.83,.58),mix(vec3(1.16,.50,.13),vec3(1.10,.40,.24),smoothstep(120.,560.,590.-px.y)),pow((dy-.8)/.2,1.6));   // внизу оранжевый, выше розовеет
+  vec3 dusk=dy<.4?mix(vec3(.93,1.,1.07),vec3(1.),dy/.4):dy<.8?mix(vec3(1.),vec3(.95,.90,.87),(dy-.4)/.4):mix(vec3(.95,.90,.87),vec3(.80,.60,.66),pow((dy-.8)/.2,1.6));
+  vec3 dir=vec3((px.x-720.)*M,(590.-px.y)*M-H,-D);float tw=CP.z/D,yw=CP.y+tw*dir.y;
+  if(yw>0.){w=vec3(cell(CP.x+tw*dir.x),yw,0.);vec2 q=vec2(720.+(CP.x+tw*dir.x)/M,590.-yw/M);float e=clamp(yw/M/600.,0.,1.);
+    vec3 amb=L(mix(vec3(161,161,152),vec3(168,172,165),e)),sun=L(vec3(248,246,239))-amb;
+    float n=ns(q*.02)*.5+ns(q*.05)*.3+ns(q*.35)*.2;amb*=.965+.07*n;sun*=.985+.03*n;amb*=mix(.93,1.,smoothstep(0.,26.,yw/M));
+    float v=WIN(w,CP.x+tw*dir.x);if(v>0.)v*=shade(w)*rsh(w)*bsh(w)*psh(w,CP.x+tw*dir.x);c=amb*dusk+sun*tint*v;}
+  else{float t=-CP.y/dir.y,z=CP.z-D*t,sc=D/(CP.z-z),zc=min(z,12.),fy=C*zc/(D-zc),xr=CP.x+t*dir.x;w=vec3(cell(xr),0.,z);float xw=720.+w.x/M;vec2 q=vec2(720.+xr/M*D/(D-zc),590.+fy);
+    vec3 amb=L(vec3(174,167,154))*(.975+.05*ns(q*vec2(.25,1.3))),sun=L(vec3(241,231,211))-L(vec3(174,167,154));amb*=mix(.84,1.,smoothstep(0.,18.,fy));
+    float yF=Yf(ZF),yB=Yf(ZB),sF=D/(CP.z-ZF);
+    // коврик на полу
+    float in1=min((xw-ML)*sc,(Q.x-xw)*sc),mt=smoothstep(-aa,aa,min(in1,min(px.y-yB,yF-px.y)));
+    float side=smoothstep(-aa,aa,min(in1,min(px.y-yF,yF+TH*.7*sF-px.y)));
+    float co=in1>-14.*sF?exp(-max(0.,(px.y-yF)/sF-TH*.8)/7.)*step(yF,px.y)*smoothstep(-14.,4.,in1/sF):0.;amb*=1.-.38*co;sun*=1.-.30*co;
+    float tx=.955+.09*ns(vec2(xw*.9,z*260.));amb=mix(amb,GA*tx,mt);sun=mix(sun,GS*tx,mt);amb=mix(amb,GA*.45,side);sun=mix(sun,GS*.40,side);
+    float v=WIN(w,xr);if(v>0.)v*=shade(w)*rsh(w)*bsh(w);
+    float f=bar(vec2(720.+w.x/(M*K),${FLOOR}.-5.)),oc=1.-.45*exp(-length(vec2(max(f,0.),(590.+fy-${FLOOR}.)*2.4))/9.);float rc=abs(xw-Q.x)-Q.y*.5;oc*=1.-.45*smoothstep(0.,12.,Q.y)*exp(-max(rc,0.)/9.)*step(ZB,z)*step(z,ZF);
+    for(int i=0;i<2;i++)if(B[i].w>1.&&B[i].y<1.){vec2 g=max(abs(vec2(w.x-(B[i].x-720.)*M*K,z-PZ-.02))-vec2(B[i].z*M*K,.115),0.);oc*=1.-.5*exp(-length(g)/.03);}
+    c=(amb*dusk+sun*tint*v)*oc;}
+  {float tz=(CP.z-.12)/D;vec3 p=CP+tz*dir;if(p.x>6.3&&WM.w<1.)for(int i=0;i<4;i++){vec2 q=vec2(720.+p.x/M,p.y/M);float d=box(q,PR[i]),a2=aa*tz;if(d>9.)continue;
+    if(d>0.&&yw>0.)c*=1.-.16*(1.-WM.w)*exp(-d/3.);if(d>a2)continue;
+    vec2 sz=PR[i].zw-24.,uv=vec2((q.x-PR[i].x)/sz.x+.5,.5-(q.y-PR[i].y-PR[i].w*.5)/sz.y),g=vec2(tz/U)/sz,uw=uv;uw.x=mix(CR[i].x,CR[i].y,uv.x);g.x*=CR[i].y-CR[i].x;vec2 gx=vec2(g.x,0),gy=vec2(0,g.y);
+    vec3 ph=i==0?textureGrad(T0,uw,gx,gy).rgb:i==1?textureGrad(T1,uw,gx,gy).rgb:i==2?textureGrad(T2,uw,gx,gy).rgb:textureGrad(T3,uw,gx,gy).rgb;
+    vec2 e=(.5-abs(uv-.5))*sz;float in2=smoothstep(-a2,a2,min(e.x,e.y));c=mix(c,lit(mix(vec3(.93,.92,.89),grade(ph)*(i==3?1.3:1.),in2),WIN(p,p.x)*shade(vec3(cell(p.x),p.yz)),tint,dusk),smoothstep(a2,-a2,d)*(1.-WM.w));}}
+  float tp=(CP.z-PZ)/D;vec3 fp=CP+tp*dir;fp.x=cell(fp.x);fp.z=PZ+PD;
+  float b=smoothstep(aa*tp,-aa*tp,bar(plane(fp)));vec3 fc=vec3(0);if(b>0.){fc=L(vec3(25,26,24))*dusk+(L(vec3(57,54,51))-L(vec3(25,26,24)))*tint*WIN(fp,CP.x+tp*dir.x);c=mix(c,fc,b);}
+  if(B[0].w>1.){float ox=CP.x+tp*dir.x-fp.x;vec3 ro=CP-vec3(ox,0,0);vec4 acc=vec4(0);
+    for(int k=0;k<4;k++){vec2 o2=(vec2(k&1,k>>1)-.5)*.5/U;vec3 d=dir+vec3(o2.x,-o2.y,0)*M,bn=vec3(0),n,bp=vec3(0);float bt=1e5,a,z;
+      for(int i=0;i<2;i++)if(B[i].w>1.&&hit(ro,d,B[i],a,z,n)&&a<bt){bt=a;bn=n;bp=vec3((B[i].x-720.)*M*K-float(i)*1.7,B[i].y*M*K,0.);}   // bp: пробка считается от самого кирпича, у второго свой рисунок
+      if(bt<1e4){vec3 p=ro+bt*d,m=L(vec3(182,142,104))*cork(p-bp);float v=WIN(p,p.x+ox)*bsh(p+bn*.012);if(v>0.&&p.z<PZ+PD)v*=shade(p);
+        float am=bn.y>.5?.78:bn.z>.5?.60:.46;am*=mix(.72,1.,smoothstep(0.,.05,p.y));m*=am*dusk+tint*v*max(0.,dot(bn,vec3(S.xy,1.)))*.85;if(p.z<PZ)m=mix(m,fc,b);acc+=vec4(m,1.);}}
+    if(acc.a>0.)c=mix(c,acc.rgb/acc.a,acc.a*.25);}
+  // рулон: торец со спиралью и валик, уходящий к стене
+  if(Q.y>.5){float yF=Yf(ZF),yB=Yf(ZB),sF=D/(CP.z-ZF),sB=D/(CP.z-ZB),qx=Q.x-720.-CP.x/M;vec2 cF=vec2(720.+qx*sF,yF-Q.y*sF),cB=vec2(720.+qx*sB,yB-Q.y*sB),A=px-cF,V=cB-cF;float rF=Q.y*sF,rB=Q.y*sB,dr=rB-rF;
+    float kk=clamp(dot(A,V)/dot(V,V),0.,1.),dd=length(A-kk*V)-mix(rF,rB,kk),l=length(A);
+    if(dd<aa){float a2=dot(V,V)-dr*dr,b2=dot(A,V)+rF*dr,c2=dot(A,A)-rF*rF,q=max(b2*b2-a2*c2,0.),k=clamp((b2-sqrt(q))/a2,0.,1.);vec2 n=(A-k*V)/mix(rF,rB,k);n.y=-n.y;float z=mix(ZF,ZB,k);
+      vec3 p=vec3((Q.x-720.+Q.y*n.x)*M,(Q.y+Q.y*n.y)*M,z);float v=win(p)*WM.z;if(v>0.&&z<PZ)v*=shade(p);
+      float df=max(0.,dot(n,S.xy))/S.y;vec3 g=GA*(.62+.42*clamp(n.y*.7+.3-n.x*.25,0.,1.))+GS*v*min(df,1.25);c=mix(c,g,smoothstep(aa,-aa,dd));
+      float ff=smoothstep(aa,-aa,l-rF);if(ff>0.){float rho=l/sF,ph=mod(atan(-A.y,A.x)+1.5708,6.2832),dep=Q.y-TH*ph/6.2832-rho,fr=abs(fract(dep/TH+.5)-.5)*TH*sF;
+        vec3 q3=vec3((Q.x-720.)*M+A.x/sF*M,(Q.y-A.y/sF)*M,ZF);float v2=win(q3)*WM.z;vec3 face=GA*.95+GS*v2*1.02;
+        face*=mix(.34,1.,smoothstep(.5,.5+1.5*aa+.5,fr));face*=mix(.25,1.,smoothstep(5.,6.5,rho));face=mix(face,g*.8,smoothstep(-.3,.3,-dep));c=mix(c,face,ff);}}}
+  c=mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));
+  c+=(h1(floor(gl_FragCoord.xy/max(1.,U*.8))*.731+.17)-.5)*.034;if(BAR.x>0.)c=mix(BAR,c,smoothstep(-.012,.085,1.-gl_FragCoord.y/R.y));o=vec4(c,1);}`;
+const cv=document.getElementById('room'),gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
+gl.getExtension('EXT_color_buffer_float')||gl.getExtension('EXT_color_buffer_half_float');
+const prog=f=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){gl_Position=vec4(vec2((gl_VertexID<<1)&2,gl_VertexID&2)*2.-1.,0,1);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);return p};
+const pd=prog(FD),pr=prog(FS),TW=1725,TT=705;gl.bindVertexArray(gl.createVertexArray());gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texStorage2D(gl.TEXTURE_2D,1,gl.R16F,TW,TT*4);
+for(const[k,v]of[['MIN_FILTER','LINEAR'],['MAG_FILTER','LINEAR'],['WRAP_S','CLAMP_TO_EDGE'],['WRAP_T','CLAMP_TO_EDGE']])gl.texParameteri(gl.TEXTURE_2D,gl['TEXTURE_'+k],gl[v]);
+const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,gl.getParameter(gl.TEXTURE_BINDING_2D),0);
+const ud={P:gl.getUniformLocation(pd,'P'),E:gl.getUniformLocation(pd,'E')},un=Object.fromEntries(['R','U','O','S','Z','ZR','Q','CP','B','WM','PR','BAR','T0','T1','T2','T3'].map(n=>[n,gl.getUniformLocation(pr,n)]));gl.useProgram(pr);
+function size(){const r=Math.min(devicePixelRatio||1,por?2:1.6),{w,H,k,ox,oy}=view();cv.width=w*r;cv.height=H*r;gl.uniform2f(un.R,cv.width,cv.height);gl.uniform1f(un.U,k*r);gl.uniform2f(un.O,ox,oy);
+  if(por)Object.assign(document.getElementById('axis').style,{left:ox*k+'px',top:oy*k+'px',width:1440*k+'px',height:810*k+'px'})}
+// снимки
+const LOAD=[];gl.useProgram(pr);[0,1,2,3].forEach(i=>{gl.activeTexture(gl.TEXTURE1+i);const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([225,222,214,255]));gl.uniform1i(un['T'+i],1+i);
+  const m=new Image();m.src=PHOTOS[i];m.decode().then(()=>createImageBitmap(m)).catch(()=>m).then(b=>LOAD.push(()=>{gl.activeTexture(gl.TEXTURE1+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,b);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const a of['S','T'])gl.texParameteri(gl.TEXTURE_2D,gl['TEXTURE_WRAP_'+a],gl.CLAMP_TO_EDGE);gl.activeTexture(gl.TEXTURE0)}))});gl.activeTexture(gl.TEXTURE0);
+/* Окно неподвижно, движется солнце. В начале круга свет стоит ровно по центру: колонки 2–7, тень рамы на середине листа */
+const M=5.6/1440,PZ=1.091,X=x=>(x-720)*M,Y=y=>(590-y)*M,SX=.80,SY=.43,KY=SY/SX;
+const zl=(X(209)+5.5)/SX,zc=(X(720)+5.5)/SX,zr=(X(1231)+5.5)/SX,yb=Y(300)+(X(209)+5.5)*KY,yt=Y(-330)+(X(209)+5.5)*KY;
+gl.uniform4f(un.Z,zl,zc,yb,yt);gl.uniform1f(un.ZR,zr);
+const SWING=80;function sun(l){const s=(X(l)+5.5)/zl,ky=(yb-Y(300))/(X(l)+5.5);gl.uniform3f(un.S,-s,ky*s,1)}
+function mat(u){const x=lerp(MATL+20,MATR,u);gl.uniform2f(un.Q,x,Math.sqrt((MATR-x)*TH/Math.PI))}
+
+/* ── ЛИСТ: на компьютере 1440 × 810 по центру, на телефоне видно 640 точек в ширину, пол на 60% высоты ── */
+const POR=matchMedia('(max-aspect-ratio:17/20)'),por=POR.matches;POR.addEventListener('change',()=>location.reload());
+const sheet=document.querySelector('.sheet');let V;
+function view(){const w=innerWidth;if(!por){const k=Math.min(w/1440,innerHeight/810);return V={w,h:innerHeight,H:innerHeight,k,ox:(w/k-1440)/2,oy:(innerHeight/k-810)/2}}
+  const h=sheet.clientHeight,k=Math.min(w/640,h/1090);return V={w,h,H:cv.clientHeight,k,ox:(w/k-1440)/2,oy:h*.6/k-590}}
+
+/* ── СЦЕНЫ. Комната одна, прокрутка ведёт камеру. Линия пола у стены всегда на y = 590 ──
+   cam(во сколько раз крупнее, точка фигуры, где она на листе) */
+const DD=13,KF=(DD-PZ)/DD,HH=45*M*(DD-PZ)/PZ;
+const cam=(s,fx,sx)=>{const d=(DD-PZ)/s;return[(fx-720)*M*KF-(sx-720)*M*d/DD,d]};
+const solo=q=>state(q,q,0),blockPose=P(['',''],'','',{leg:90,back:[2,-2],arm:-90,palm:1,handY:590,head:6});
+// сидит и лежит лицом вправо и вверх: стопы справа, голова слева
+const staff=solo(P(['',''],'','',{x:961,y:616,leg:180,back:[90,90],arm:-90,reach:167,head:90})),rest=solo(P(['',''],'','',{x:961,y:616,leg:180,back:[180,180],arm:0,head:170}));
+const SEATS=[staff,solo(P(['',''],'','',{x:961,y:616,leg:180,back:[88,64],arm:-32.5,reach:199,head:60})),solo(P(['',''],'','',{x:961,y:616,leg:180,back:[42,4],arm:-3.45,reach:199.66,head:2}))];   // уровни: прямая спина, руки к голеням, наклон к ногам
+const longDog=solo(dog),onBlock=solo(blockPose),planted=solo(PLANT),halfUp=solo(ROUND[7]);for(const q of[longDog,onBlock,planted])build(q);
+/* Пути между сценами. Из круга поз выходим только по самим позам круга, поэтому фигура всегда на что-то опирается. f – место в круге: 6 собака, 7 половина наклона */
+const ringAt=f=>{f=(f%R+R)%R;const i=Math.floor(f)%R,q=state(ROUND[i],ROUND[(i+1)%R],f-Math.floor(f));if(q.hand)build(q);return q},ring=(f,g,t)=>{let d=g-f;d-=R*Math.round(d/R);return ringAt(f+d*t)};
+function sit(A,t){const q=mix(A,staff,t),b=Math.sin(Math.PI*smooth(t));q.a=q.a.map((v,i)=>i<8?v:v-42*b);q.arm+=62*b;q.slide=b**.5;q.reach=lerp(q.reach,199,q.slide);return q}   // таз вниз, корпус чуть вперёд, руки вперёд
+// лечь на спину и сесть обратно: руки вытянуты вперёд, к стопам, поэтому локоть не упирается в пол
+function down(A,B,t){const q=mix(A,B,t),b=Math.sin(Math.PI*clamp(t))**.5*smooth(clamp(Math.min(t,1-t)*4));q.arm+=40*b;q.reach=lerp(q.reach,199,b);q.slide=b;return q}
+function lie(f,t){t=clamp(t/.8);const far=f>3&&f<7?(f<5?f-3:7-f):0,w=.24*clamp(far*2);                 // сначала дойти до ног на середине коврика
+  if(t<w)return ring(f,f<5?3:7,t/w);if(t<.58)return sit(far?ringAt(f<5?3:7):ringAt(f),(t-w)/(.58-w));return down(staff,rest,(t-.58)/.42)}
+function path(a,b,t,f){if(a===b)return a==='live'?ringAt(f):a==='dog'?longDog:a==='block'?onBlock:rest;const o=['dog','block','live','rest'];
+  if(b==='rest')return a==='live'?lie(f,t):a==='dog'?(t<.2?mix(longDog,ringAt(6),t/.2):lie(6,(t-.2)/.8)):t<.2?mix(onBlock,halfUp,t/.2):lie(7,(t-.2)/.8);
+  if(a==='live')return b==='dog'?(t<.72?ring(f,6,t/.72):mix(ringAt(6),longDog,(t-.72)/.28)):t<.7?ring(f,7,t/.7):mix(halfUp,onBlock,(t-.7)/.3);
+  if(a==='dog'&&b==='block')return t<.56?mix(longDog,planted,t/.56):mix(planted,onBlock,(t-.56)/.44);return path(b,a,1-t,f)}
+const smooth=t=>{t=clamp(t);return t*t*(3-2*t)};
+/* отпечатки у стены: центр по x, высота, пропорция. Стоят дальше вправо по той же комнате */
+const tall=clamp((innerHeight/Math.min(innerWidth/390,innerHeight/640)-640)/70);   // на коротком экране фигура опускается меньше, портрет чуть меньше
+const PRINT=(por?[[2698,440,1.25],[3758,620,2/3],[4848,600,.795],[6968,854,1.125]]:[[3563,440,1.25],[3027,620,2/3],[5225,616,1.5],[7190,854,1.5]]).map(q=>por&&q[1]===854?[q[0],854,q[2],1-.12*(1-tall)]:[...q,1]).map(([x,h,k,z])=>[x,por?(h===854?100:140):0,((h-24)*k+24)*z,h*z]);
+const CROP=por?[0,1,0,1,.13,.66,.22,.97]:[0,1,0,1,0,1,0,1];gl.uniform2fv(gl.getUniformLocation(pr,'CR'),CROP);   // какая часть снимка видна по ширине
+// cx – середина кадра на стене, d – расстояние камеры до фигуры, пол у стены на высоте sy
+const hall=(cx,d,sy)=>{const cz=d+PZ;return[(cx-720)*M,d,(HH-(590-sy)*M)*cz/DD-HH*cz/DD]};
+
+const B0=[1750,1900,0],B1=[PALM,985,0],B2=[1030,1100,0];
+// day – время дня: свет меняется от утра к закату
+const SCENES=[
+ {id:'practice',cam:cam(1,720,720),fig:'live',l:209,day:0,side:0,b:B0},
+ {id:'alignment',cam:cam(2,528,425),fig:'dog',l:209,day:.2,side:0,b:B0},
+ {id:'props',cam:cam(2.5,720,632),fig:'block',l:209,day:.4,side:0,b:B1},
+ {id:'studio',cam:hall(3735,16.34,636),fig:'live',l:209,day:.52,side:1,b:B2},
+ {id:'class',cam:hall(4763,16.34,636),fig:'live',l:209,day:.64,side:1,b:B2},
+ {id:'teacher',cam:hall(7039,13.61,636),fig:'live',l:209,day:.76,side:1,b:B2},
+ {id:'schedule',cam:[0,30.75-PZ+1],fig:'live',l:209,day:.88,side:1,b:B2},
+ {id:'book',cam:cam(1.42,720,720),fig:'rest',l:150,day:1,side:0,b:B2}];
+const low=(c,sy)=>[c[0],c[1],-(590-sy)*M*(c[1]+PZ)/DD];   // пол у стены опускается на высоту sy
+if(por)[cam(1,720,720),low(cam(1.42,697,720),590+36*tall),low(cam(1.42,822,720),590+36*tall),hall(4060,20.6,686),hall(4618,18.6,686),hall(6968,18.8,686),[0,DD/.25-PZ],cam(1.18,720,720)].forEach((c,i)=>SCENES[i].cam=c);
+function camMix(a,b,t){const d=a[1]*(b[1]/a[1])**t,u=Math.abs(b[1]-a[1])>1e-6?(d-a[1])/(b[1]-a[1]):t;return[lerp(a[0],b[0],u),d,lerp(a[2]||0,b[2]||0,u)]}
+// мир в точке пути между сценами i и k
+function world(i,k,t,f,liveSun,sides=[f,f,f]){const A=SCENES[i],B=SCENES[k],e=lerp(smooth(t),t,por?.6:i>0&&i<3||k>0&&k<3?.35:0),be=ease(clamp((t-.52)/.46)),lA=A.fig==='live'?liveSun:A.l,lB=B.fig==='live'?liveSun:B.l;
+  const b=A.b.map((v,n)=>lerp(v,B.b[n],B.b===B1&&A.b!==B1?be:A.b===B1&&B.b===B0?ease(clamp(t/.5)):ease(clamp((t-.1)/.6))));
+  return{cam:camMix(A.cam,B.cam,e),figs:[path(A.fig,B.fig,t,f),...sides.map(ringAt)],   // соседи всегда идут по своему кругу
+   l:lerp(lA,lB,e),day:lerp(A.day,B.day,e),side:lerp(A.side,B.side,smooth(t*1.6)),b}}
+let C=[0,0,0];
+/* Safari красит полосы под часами и адресной строкой в цвет фона страницы: даём ему цвет пола в это время дня, стена сверху мягко в него уходит */
+const TONE=[[0,169,166,159],[.2,171,167,156],[.4,175,167,154],[.64,171,162,147],[.76,170,160,145],[.88,167,153,140],[1,157,132,127]],META=document.querySelector('meta[name=theme-color]');let toned='',nudge=0;   // Safari замечает новый цвет, только если у края появилась новая полоска
+
+function bars(d){let i=0;while(i<TONE.length-2&&d>TONE[i+1][0])i++;const a=TONE[i],b=TONE[i+1],k=clamp((d-a[0])/(b[0]-a[0])),c=[1,2,3].map(n=>Math.round(lerp(a[n],b[n],k))),s=`rgb(${c})`;
+  gl.uniform3f(un.BAR,c[0]/255,c[1]/255,c[2]/255);if(s!==toned){toned=s;document.documentElement.style.background=document.body.style.background=s;META.content=s;document.documentElement.style.setProperty('--tone',s);if(!nudge)nudge=setTimeout(edges,250)}}
+function edges(){nudge=0;for(const e of document.querySelectorAll('.edge')){const n=e.cloneNode();n.style.backgroundColor=toned;e.replaceWith(n)}}
+function draw(w,u=1,lift=0){gl.useProgram(pd);gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+  const half=V.w/V.k/2*M*(w.cam[1]+PZ)/DD+.4,PIT=1202*M,seen=new Set([0]);   // считаем только фигуры, которые попадают в кадр
+  for(let c=Math.floor((w.cam[0]-half)/PIT+.5);c<=Math.floor((w.cam[0]+half)/PIT+.5);c++){const k=c>1?c+1:c;seen.add(k===4?3:(k%3+3)%3)};
+  for(let n=3;n>=0;n--){if(!seen.has(n))continue;build({...w.figs[n]},n?0:lift);gl.viewport(0,TT*n,TW,TT);gl.uniform2fv(ud.P,pts);gl.uniform3fv(ud.E,head);gl.drawArrays(gl.TRIANGLES,0,3)}   // средняя последней: по ней строится чертёж
+  gl.useProgram(pr);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,cv.width,cv.height);sun(w.l);mat(u);
+  const z=w.cam[1]+PZ;C=[w.cam[0],HH*z/DD+(w.cam[2]||0),z];gl.uniform3f(un.CP,...C);gl.uniform4f(un.WM,w.day,w.side,sunup,smooth(1-Math.abs(w.cam[0])/(1000*M))*smooth((w.cam[1]/SCENES[6].cam[1]-.6)/.2));gl.uniform4fv(un.PR,PRINT.flat());
+  if(por)bars(w.day);
+  const on=w.b[0]<1700?1:0;gl.uniform4fv(un.B,[w.b[0],0,33,44*on,w.b[1],w.b[2],33,22*on]);gl.drawArrays(gl.TRIANGLES,0,3)}
+const proj=(x,y)=>{const k=DD/(C[2]-PZ)/M,wx=(x-720)*M*KF,wy=HH+((590-y)*M-HH)*KF;return[720+(wx-C[0])*k,590-(HH/M+(wy-C[1])*k)]};
+
+/* линия через ладони, плечи и таз и угол в тазу: чертёж лежит прямо на фигуре */
+const ink=document.getElementById('ink'),pap=document.getElementById('pap'),dot=document.getElementById('dot');dot.innerHTML='<circle r="6"/>'.repeat(4);
+function axis(v){document.getElementById('axis').style.visibility=v>0?'visible':'hidden';if(v<=0)return;
+  const P=i=>[pts[i*2],pts[i*2+1]],hip=P(8),hand=P(24),foot=P(0),sh=P(16),f=q=>proj(...q).map(n=>n.toFixed(1)).join(' '),on=(a,b,k)=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
+  const u=ease(clamp(v*1.6)),w=ease(clamp(v*1.6-.6)),end=on(hand,hip,1+.34*w);
+  pap.setAttribute('d',`M${f(hand)}L${f(on(hand,hip,u))}`+(w>0?`M${f(hip)}L${f(on(hip,foot,w))}`:''));
+  const a0=Math.atan2(hand[1]-hip[1],hand[0]-hip[0]),a1=Math.atan2(foot[1]-hip[1],foot[0]-hip[0]),r=92,arc=[];for(let i=0;i<=24;i++){const a=lerp(a0+.21,a1-.21,i/24*w);arc.push(f([hip[0]+Math.cos(a)*r,hip[1]+Math.sin(a)*r]))}
+  ink.setAttribute('d',w>0?`M${f(on(hand,hip,1+.075))}L${f(end)}M${arc.join('L')}`:'');
+  [on(hand,hip,.03),sh,hip,on(foot,hip,.035)].forEach((q,i)=>{const p=proj(...q),c=dot.children[i];c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',6*clamp(v*5-i))})}
+
+/* ── ПОДПИСИ: меняется только та строка, где слово другое ── */
+const cells=[...document.querySelectorAll('.big i,.en i')],word=q=>[...q.name,q.breath,q.en];
+/* ── ВСТУПЛЕНИЕ: надписи выезжают снизу из-под своей линии, сверху вниз по листу ── */
+let sunup=1,born=99,late=0,font=false;Promise.race([document.fonts.load('500 18px Archivo','Axis'),new Promise(r=>setTimeout(r,2500))]).catch(()=>0).then(()=>font=true);
+const rise=d=>(1-clamp((born-late-TEXTS-d)/RISE))**4;   // 1 – строка ещё спрятана, 0 – на месте
+const first=[...document.querySelectorAll('h1 .l>i')].map((el,i)=>[el,i&&.1+.06*i]).concat([...document.querySelectorAll(por?'.menu .l>i':'ul .l>i')].map((el,i)=>[el,.12+.05*i]));
+function intro(e){sunup=lerp(.12,1,1-(1-clamp(e/SUNUP))**2);if(born>50&&e>50)return document.body.classList.add('ready');born=e;for(const[el,d]of first){const k=rise(d);el.style.transform=k>0?`translateY(${(175*k).toFixed(2)}%)`:''}
+  document.body.classList.toggle('ready',e-late>TEXTS+RISE+.6)}
+let gone=0;function text(i,m){const A=word(ROUND[i]),B=word(ROUND[(i+1)%R]);cells.forEach((c,k)=>{const s=k===2?0:.26+k*.04,a=clamp((m-s)/.2),b=clamp((m-s-.2)/.34),now=a<1?A[k]:B[k];if(c.textContent!==now)c.textContent=now;
+  const z=rise(.38+.1*k);c.style.transform=z>0?`translateY(${(175*z).toFixed(2)}%)`:gone>0?`translateY(${-130*gone}%)`:A[k]===B[k]?'':a<1?`translateY(${-125*a*a*a}%)`:`translateY(${125*(1-b)**3}%)`})}
+
+// тексты сцен: каждая строка в своей маске
+const blocks=[...document.querySelectorAll('.s')].map(el=>{const n=+el.dataset.s;if(por&&el.dataset.p)el.innerHTML=el.dataset.p;(el.tagName==='DL'?[...el.children]:[el]).forEach(b=>{b.innerHTML=b.innerHTML.trim().split('<br>').map(x=>`<span class="l"><i>${x}</i></span>`).join('')});return{el,n,m:+(el.dataset.m||0),rows:[...el.querySelectorAll('.l>i')]}});
+let step=0,next=0,sp=1,wake=0,lv=0,lvTo=0;   // шаг записи, куда идём, видимость шага, фигура сидит, уровень
+function show(n,v,dir){for(const b of blocks){let a=b.n===n?v:0,d=dir;if(b.n===LASTS&&a>0){if(b.m!==step)a=0;else if(v>=1||sp<1){a*=sp;d=next!==step?-1:1}}const z=b.n===0&&a>0&&born-late<TEXTS+RISE+2;if(b.a===a&&b.d===d&&!z)continue;b.a=a;b.d=d;b.el.classList.toggle('off',a<=0);const col=b.n===0?parseInt(b.el.style.gridColumnStart):0;b.rows.forEach((x,i)=>{if(z){const y=rise(.6+.04*col+.06*(b.el.tagName==='DL'?i>>1:i));if(y>0){x.style.transform=`translateY(${(175*y).toFixed(2)}%)`;return}}const k=1-clamp(a*1.5-.5*i/Math.max(1,b.rows.length-1));x.style.transform=k>0?`translateY(${(d*175*k*k).toFixed(2)}%)`:''})}
+  gone=n===0?(1-v)**2:1;blocks[0].hero??=[...document.querySelectorAll('.big,.en')];blocks[0].hero.forEach(e=>e.style.visibility=gone>=1?'hidden':'')}
+
+/* ── ХОД ВРЕМЕНИ ── */
+const starts=[];let total=0;for(const q of ROUND){starts.push(total);total+=q.hold+MOVE}
+const at=t=>{t=(t%total+total)%total;let i=R-1;while(starts[i]>t)i--;return[i,clamp((t-starts[i]-ROUND[i].hold)/MOVE),t/total]};
+const LASTS=SCENES.length-1,TOP=DWELL.map((_,i)=>DWELL.slice(0,i).reduce((a,b,n)=>a+b+TRAVEL[n],0)),track=document.getElementById('track');
+const top_=i=>TOP[i]*V.h,goal=()=>{const y=scrollY/V.h,i=Math.max(0,TOP.findLastIndex(v=>v<=y+1e-3));return i+(i<LASTS?clamp((y-TOP[i]-DWELL[i])/TRAVEL[i]):0)};
+/* Телефон: комната идёт ровно за пальцем, а надписи только ждут своей сцены и выезжают сами. Поэтому, где бы ни остановились, строка не зависает обрезанной */
+let seen=[0,1,-1],tn=-1,tv=null,td=-1,tt=0,tp=0,tf=1;
+function lines(n,v,dir,p,t){const now=performance.now(),dt=Math.min(.05,(now-tt)/1000);tt=now;if(Math.abs(p-tp)>1e-5)tf=Math.sign(p-tp);tp=p;if(tv===null){tv=v>.5?1:0;tn=n;td=dir}
+  const want=Math.min(t,1-t)<(n===1?.2:.36)?n:-1;if(tn!==want){if(tv>=1)td=-tf;tv=Math.max(0,tv-dt/.32);if(tv<=0&&want>=0){tn=want;td=tf}else if(tv<=0)tn=-1}else if(want>=0)tv=Math.min(1,tv+dt/.6);
+  return[tn<0?n:tn,tn<0?0:tv,td]}
+// кадр: p – место на пути, clock – время круга, e – секунды от начала
+/* У соседей свои часы. APART – на сколько секунд каждый расходится со средней фигурой: правый, левый, фигура у отпечатков.
+   Часы идут всегда, а при прокрутке чуть быстрее, поэтому в проезде все в разных позах и в движении */
+const APART=[-2.5,2.1,6.4],spot=c=>{const[i,m]=at(c);return i+m};let kin=null;
+function neighbours(dt,clock,speed){kin??=APART.map(d=>clock+d);kin=kin.map((c,n)=>{let d=clock+APART[n]+.35*Math.sin(c*.29+n)-c;d-=total*Math.round(d/total);return c+dt*(1+clamp(.5+d*.12)*.8-.4+.9*Math.min(1.4,speed))})}
+function frame(p,clock,e,leap){intro(e);document.body.classList.remove('wait');e-=PAUSE;const[i,m,f]=at(clock),live=i+m,ls=209-SWING*Math.sin(2*Math.PI*f);
+  let a,b,t,n,v,dir;if(leap){[a,b,t]=leap;n=t<.5?a:b;v=1-smooth((Math.min(t,1-t)-.02)/.26);dir=t<.5?-1:1}
+  else{a=Math.min(LASTS,Math.floor(p));t=p-a;b=Math.min(LASTS,a+1);n=t<.5?a:b;v=1-smooth(a===2&&t<.5?(t-.01)/.12:(Math.min(t,1-t)-.03)/.30);dir=t<.5?-1:1}
+  const u=1-(1-clamp(e/UNROLL))**2.2,over=(720-MATL-20)/(MATR-MATL-20),tc=UNROLL*(1-(1-over)**(1/2.2)),h=clamp((e-tc+AIR/2)/AIR);
+  const W=world(a,b,t,live,ls,(kin??APART.map(d=>clock+d)).map(spot)),near=clamp(1-(leap?(a===LASTS?t:b===LASTS?1-t:1):LASTS-p)*6);
+  if(wake>0&&near>0){const i=Math.min(1,Math.floor(lv));W.figs[0]=down(W.figs[0],mix(SEATS[i],SEATS[i+1],smooth(lv-i)),smooth(wake)*near);if(por)W.cam=[W.cam[0]+95*M*KF*smooth(wake)*near,W.cam[1],W.cam[2]]}   // на телефоне камера чуть сдвигается за сидящей фигурой
+  draw(W,u,n===0?JUMP*4*h*(1-h)*(1-t):0);const line=n===1?v:0;if((por||since<1.2)&&!calm)[n,v,dir]=lines(n,v,dir,p+(leap?t*Math.sign(b-a):0),t);seen=[n,v,dir];show(n,v,dir);text(i,m);axis(line)}
+const q=new URLSearchParams(location.search),num=k=>q.has(k)?+q.get(k):null,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// на телефоне панель браузера то есть, то нет: пересчитываем лист, только когда изменилась ширина
+const fit=()=>{if(por&&V&&V.w===innerWidth)return;size();track.style.height=`${(TOP[LASTS]+DWELL[LASTS])*V.h+V.H}px`};fit();
+const ofPose=v=>{const i=Math.floor(v)%R,m=v%1;return starts[i]+ROUND[i].hold*.5+(m?ROUND[i].hold*.5+MOVE*m:0)};
+let leap=null,cut=null,since=9,cur=goal(),clock=starts[R-1];   // начинаем с Тадасаны
+/* Логотип, а на телефоне и всё меню, открывает сцену сразу: прежний кадр растворяется в новом, комната назад не проматывается */
+const ghost=document.createElement('canvas');ghost.style.cssText='opacity:0;pointer-events:none';cv.after(ghost);
+function open_(k){cut=null;ghost.width=cv.width;ghost.height=cv.height;ghost.getContext('2d').drawImage(cv,0,0);if(document.activeElement===el('who'))el('who').blur();
+  if(!por){[tn,tv,td]=seen;tt=performance.now()}tf=k<cur?-1:1;since=0;leap=null;cur=k;scrollTo(0,top_(k));if(k===0){clock=starts[R-1];kin=null}
+  frame(k,clock,99);ghost.animate([{opacity:1},{opacity:0}],{duration:650,easing:'cubic-bezier(.4,0,.3,1)'})}
+function go(k){if(calm){scrollTo(0,top_(k));return}if((k===0||por)&&Math.abs(k-cur)>.02){cut=k;return}const from=Math.round(cur);if(Math.abs(k-cur)<.02)return;
+  if(Math.abs(cur-from)>.02||Math.abs(k-from)<2&&k!==from)leap={ride:1,y0:scrollY,y1:top_(k),k,t:0,d:1.1+.9*Math.abs(k-cur)};else leap={a:from,k,t:0,d:2.4}}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const k=SCENES.findIndex(s=>'#'+s.id===a.hash);e.preventDefault();if(k<0)return;if(k===LASTS&&(calm?goal():cur)>LASTS-.05)to(a.closest('.x')?1:0);else go(k)}));
+
+/* ── ЗАПИСЬ. Никуда не отправляется и нигде не хранится: здесь подключается настоящая запись ── */
+const LEVELS=[['One class, 90\u00a0minutes','€15'],['One class, 90\u00a0minutes','€20'],['Four classes, one month','€64']];
+const el=id=>document.getElementById(id),days=[...document.querySelectorAll('#days .o')],levels=[...document.querySelectorAll('#levels .o')],name_=b=>b.querySelector('span').textContent;let day=0,paint=null;
+const nav=el('nav'),mb=document.querySelector('.menu');nav.querySelectorAll('li').forEach((x,i)=>x.style.setProperty('--i',i));
+function menu(o){if(!por)return;nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.querySelector('i').textContent=o?'Close':'Menu'}
+mb.addEventListener('click',()=>menu(!nav.classList.contains('open')));document.querySelectorAll('#nav a,.logo').forEach(a=>a.addEventListener('click',()=>menu(false)));addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+function to(k){next=k;if(k===1&&!por)setTimeout(()=>days[day].focus({preventScroll:true}),calm?0:700);if(calm){step=next;sp=1;wake=k===1?1:0;lv=lvTo;paint?.()}}
+const roll=(e,v)=>{if(e.textContent===v)return;e.textContent=v;e.classList.remove('roll');void e.offsetWidth;if(!calm)e.classList.add('roll')};
+function pick(){days.forEach((b,i)=>b.setAttribute('aria-pressed',i===day));levels.forEach((b,i)=>b.setAttribute('aria-pressed',i===lvTo));roll(el('what'),LEVELS[lvTo][0]);roll(el('price'),LEVELS[lvTo][1]);if(calm){lv=lvTo;paint?.()}}
+days.forEach((b,i)=>b.addEventListener('click',()=>{day=i;pick()}));levels.forEach((b,i)=>b.addEventListener('click',()=>{lvTo=i;pick()}));
+function book(){const w=el('who');if(!w.value.trim()){w.placeholder='Name and phone, please';w.focus({preventScroll:true});return}
+  el('day2').textContent=name_(days[day]);el('day2').style.marginLeft=name_(days[day])[0]==='T'?'.055em':'.03em';el('sum').textContent=`${days[day].querySelector('em').textContent}, ${name_(levels[lvTo]).toLowerCase()}`;el('sum2').textContent=LEVELS[lvTo].join(', ').replace(/^(.*), (€.*)$/,'$2, $1').toLowerCase();w.blur();to(2)}
+el('send').addEventListener('click',book);el('who').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')book();if(e.key==='Escape')to(0)});el('again').addEventListener('click',()=>to(1));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&next)to(0)});
+// шаги сменяются по очереди: старые строки уходят вверх, потом снизу выезжают новые
+function steps(dt){since+=dt;if(next&&(leap||cur<LASTS-.04))next=0;if(next!==step){sp-=dt/.38;if(sp<=0){sp=0;step=next}}else sp=Math.min(1,sp+dt/1.05);
+  wake=clamp(wake+(next===1?dt/1.7:-dt/(cur<LASTS-.04?.4:1.9)));lv+=Math.sign(lvTo-lv)*Math.min(Math.abs(lvTo-lv),dt/.95)}
+if(num('b')!==null){step=next=num('b');wake=num('w')??(step===1?1:0);lv=num('lv')??0;lvTo=Math.round(lv);day=num('d')??0}pick();if(step===2){el('who').value='x';book()}
+for(const n of['wheel','touchstart','keydown'])addEventListener(n,()=>{if(leap?.ride)leap=null},{passive:true});
+if(num('s')!==null||num('p')!==null||num('i')!==null){const r=()=>{fit();frame(num('s')||0,num('i')!==null?starts[R-1]:ofPose(num('p')??6),num('i')??99,q.has('leap')?q.get('leap').split(',').map(Number):null)};r();addEventListener('resize',r);setInterval(()=>{const f=LOAD.shift();if(f){f();r()}},40)}
+else if(calm){const r=()=>{fit();frame(Math.round(goal()),ofPose(6),99)};paint=r;r();addEventListener('resize',r);addEventListener('scroll',r,{passive:true});setInterval(()=>{const f=LOAD.shift();if(f){f();r()}},40)}
+else{let last=null,e=cur>.5?99:0;addEventListener('resize',()=>{const p=goal();fit();cur=p});const I=TEXTS+RISE+.2;   // круг поз начинается, когда надписи уже на местах
+  const tick=n=>{const dt=last===null?0:Math.min(.05,(n-last)/1000);last=n;steps(dt);e+=dt*(cur>.03||leap?3:1);   // если сразу листают, вступление торопится
+    if(!font&&e>=TEXTS)late=e-TEXTS;                            // шрифт ещё едет: надписи ждут, комната живёт
+    if(LOAD.length&&(e>I+.3||cur>.03||leap))LOAD.shift()();
+    
+    if(leap&&!leap.ride){leap.t+=dt/leap.d;neighbours(dt,clock,1);const t=clamp(leap.t);frame(0,clock,e,[leap.a,leap.k,t]);if(t>=1){scrollTo(0,top_(leap.k));cur=leap.k;leap=null}}
+    else{if(leap){leap.t+=dt/leap.d;scrollTo(0,lerp(leap.y0,leap.y1,smooth(leap.t)));if(leap.t>=1)leap=null}
+      const g=document.activeElement===el('who')?LASTS:goal(),was=cur;   // клавиатура телефона сдвигает страницу, запись остаётся на месте
+      cur+=(g-cur)*(1-Math.exp(-dt*SOFT));neighbours(dt,clock,dt?Math.abs(cur-was)/dt:0);if(Math.abs(g-cur)<.0004)cur=g;
+      // круг поз идёт только там, где он виден; в пути фигура слушается прокрутки
+      if(e-late>I){const a=Math.floor(cur),b=Math.min(LASTS,a+1),x=cur-a,L=i=>SCENES[i].fig==='live';clock+=dt*(L(a)&&L(b)?1:1-smooth(((L(a)?x:L(b)?1-x:1)-.02)/.12))};frame(cur,clock,e)}
+    if(cut!==null){open_(cut);e=99}
+    requestAnimationFrame(tick)};
+  if(!e)frame(0,clock,0);requestAnimationFrame(tick)}
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){const c=document.createElement('div'),f=c.classList;c.id='cur';c.innerHTML='<i></i>';document.body.append(c);let mx=0,my=0;
+  const over=()=>{const a=document.elementFromPoint(mx,my)?.closest('a,button,input'),big=!!a?.closest('.logo,.x,#send');f.toggle('link',big);f.toggle('small',!!a&&!big)};
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;c.style.transform=`translate3d(${mx}px,${my}px,0)`;document.documentElement.classList.add('dot');f.add('on');over()},{passive:true});
+  addEventListener('scroll',over,{passive:true});addEventListener('pointerdown',()=>f.add('down'));addEventListener('pointerup',()=>f.remove('down'));document.documentElement.addEventListener('pointerleave',()=>f.remove('on'))}
+document.querySelector('.grid').innerHTML='<i></i>'.repeat(32);
+const g=()=>document.body.classList.toggle('g');addEventListener('keydown',e=>{if(e.code==='KeyG'&&e.target.tagName!=='INPUT')g()});if(location.hash==='#g')g();
+</script></body></html>
