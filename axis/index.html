@@ -395,10 +395,10 @@ const proj=(x,y)=>{const k=DD/(C[2]-PZ)/M,wx=(x-720)*M*KF,wy=HH+((590-y)*M-HH)*K
 const ink=document.getElementById('ink'),pap=document.getElementById('pap'),dot=document.getElementById('dot');dot.innerHTML='<circle r="6"/>'.repeat(4);
 function axis(v){document.getElementById('axis').style.visibility=v>0?'visible':'hidden';if(v<=0)return;
   const P=i=>[pts[i*2],pts[i*2+1]],hip=P(8),hand=P(24),foot=P(0),sh=P(16),f=q=>proj(...q).map(n=>n.toFixed(1)).join(' '),on=(a,b,k)=>[lerp(a[0],b[0],k),lerp(a[1],b[1],k)];
-  const u=ease(clamp(v*1.6)),w=ease(clamp(v*1.6-.6)),end=on(hand,hip,1+.34*w);
+  const u=ease(clamp(v*1.6)),w=ease(clamp(v*1.6-.6));
   pap.setAttribute('d',`M${f(hand)}L${f(on(hand,hip,u))}`+(w>0?`M${f(hip)}L${f(on(hip,foot,w))}`:''));
   const a0=Math.atan2(hand[1]-hip[1],hand[0]-hip[0]),a1=Math.atan2(foot[1]-hip[1],foot[0]-hip[0]),r=92,arc=[];for(let i=0;i<=24;i++){const a=lerp(a0+.21,a1-.21,i/24*w);arc.push(f([hip[0]+Math.cos(a)*r,hip[1]+Math.sin(a)*r]))}
-  ink.setAttribute('d',w>0?`M${f(on(hand,hip,1+.075))}L${f(end)}M${arc.join('L')}`:'');
+  ink.setAttribute('d',w>0?`M${arc.join('L')}`:'');
   [on(hand,hip,.03),sh,hip,on(foot,hip,.035)].forEach((q,i)=>{const p=proj(...q),c=dot.children[i];c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',6*clamp(v*5-i))})}
 
 /* ── ПОДПИСИ: меняется только та строка, где слово другое ── */
